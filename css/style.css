@@ -1,0 +1,29 @@
+/* Small custom styles. Everything else is done with Tailwind classes in the HTML. */
+
+/* Tables used on every page */
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: #fffdf8; }
+.data-table caption { text-align: left; padding: 0 0 0.5rem; font-weight: 600; }
+.data-table th { text-align: left; font-weight: 600; padding: 0.5rem 0.75rem; border-bottom: 2px solid #24493d; white-space: nowrap; }
+.data-table tbody th { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #d9d3c4; }
+.data-table td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #d9d3c4; }
+.data-table tbody tr:hover { background: #f1ede2; }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Keyboard focus is always visible */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #e0a43a;
+  outline-offset: 2px;
+}
+
+/* Skip link: only shows when tabbed to */
+.skip-link { position: absolute; left: -999px; top: 0; background: #24493d; color: #fff; padding: 0.5rem 1rem; z-index: 50; }
+.skip-link:focus { left: 0; }
+
+/* Sortable column headings on the Explorer page */
+.data-table th button { font: inherit; cursor: pointer; }
+.data-table th button:hover { text-decoration: underline; }
+.data-table th[aria-sort="ascending"] button::after { content: " \2191"; }
+.data-table th[aria-sort="descending"] button::after { content: " \2193"; }
+
+/* Lets grid columns shrink on phones so wide tables and code blocks scroll instead of stretching the page */
+.grid > * { min-width: 0; }

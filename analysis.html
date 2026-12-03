@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analysis | Enrolment Register</title>
+  <meta name="description" content="Dataset description, data quality checks, five charts with insights and key findings for UDISE Plus enrolment 2019-20.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2324493d'/%3E%3Cpath d='M8 9h16v3H8zm0 6h16v3H8zm0 6h10v3H8z' fill='%23f6f3ec'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="border-b border-line bg-paper sticky top-0 z-20">
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between" aria-label="Main">
+    <a href="index.html" class="font-serif font-bold text-lg text-brand py-3">Enrolment Register</a>
+    <button id="menu-button" type="button" class="md:hidden border border-line rounded px-3 py-1.5 text-sm" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div id="menu" class="hidden md:block w-full md:w-auto">
+      <ul class="flex flex-col md:flex-row md:gap-8 pb-3 md:pb-0 text-sm">
+          <li><a href="index.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Home</a></li>
+          <li><a href="database.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Database</a></li>
+          <li><a href="analysis.html" class="block py-2 md:py-4 text-brand font-semibold md:border-b-2 md:border-brand" aria-current="page">Analysis</a></li>
+          <li><a href="explorer.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Explorer</a></li>
+          <li><a href="manage.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Manage</a></li>
+          <li><a href="team.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Team</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 md:pt-16">
+  <p class="text-xs uppercase tracking-widest font-semibold text-brand mb-3">Analysis</p>
+  <h1 class="font-serif text-4xl font-bold">What the enrolment data shows</h1>
+  <p class="text-lg text-muted mt-4 max-w-3xl">An exploratory analysis of school enrolment by age, class, gender and state for 2019&ndash;20. It describes the recorded counts. It does not explain why they differ.</p>
+  <nav class="mt-6 text-sm flex flex-wrap gap-x-6 gap-y-2" aria-label="On this page">
+    <a class="text-brand underline" href="#dataset">Dataset</a>
+    <a class="text-brand underline" href="#quality">Data quality</a>
+    <a class="text-brand underline" href="#charts">Charts</a>
+    <a class="text-brand underline" href="#findings">Key findings</a>
+  </nav>
+</section>
+
+<section id="dataset" class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 scroll-mt-20" aria-labelledby="dataset-heading">
+  <h2 id="dataset-heading" class="font-serif text-2xl font-semibold mb-5">Dataset description</h2>
+  <div class="grid lg:grid-cols-2 gap-10">
+    <div class="overflow-x-auto"><table class="data-table"><tbody><tr><th scope="row" class="font-medium align-top w-40">Dataset name</th><td>Enrolment by Age and Class (UDISE Plus)</td></tr><tr><th scope="row" class="font-medium align-top w-40">Publisher</th><td>Ministry of Education, Department of School Education and Literacy, Government of India</td></tr><tr><th scope="row" class="font-medium align-top w-40">Platform</th><td>Open Government Data (OGD) Platform India</td></tr><tr><th scope="row" class="font-medium align-top w-40">Academic year</th><td>2019&ndash;20 (all rows)</td></tr><tr><th scope="row" class="font-medium align-top w-40">Rows</th><td>14,660 (20 ages &times; 733 districts)</td></tr><tr><th scope="row" class="font-medium align-top w-40">Columns</th><td>30 (27 integer, 3 text)</td></tr><tr><th scope="row" class="font-medium align-top w-40">States / UTs</th><td>37</td></tr><tr><th scope="row" class="font-medium align-top w-40">Districts</th><td>733 distinct state&ndash;district pairs</td></tr><tr><th scope="row" class="font-medium align-top w-40">Age values</th><td>20 values, from 4 to 23 years</td></tr><tr><th scope="row" class="font-medium align-top w-40">File format</th><td>CSV</td></tr></tbody></table></div>
+    <div>
+      <h3 class="font-serif text-lg font-semibold mb-2">What the columns hold</h3>
+      <ul class="divide-y divide-line border-y border-line text-sm">
+        <li class="py-3"><span class="font-mono">ac_year</span> <span class="text-muted">The academic year of the record.</span></li>
+        <li class="py-3"><span class="font-mono">age</span> <span class="text-muted">Age in years.</span></li>
+        <li class="py-3"><span class="font-mono">state_cd, state_name, district_cd, district_name</span> <span class="text-muted">Where the record is from.</span></li>
+        <li class="py-3"><span class="font-mono">class_1_boys</span> to <span class="font-mono">class_12_boys</span> <span class="text-muted">Boys enrolled in each class.</span></li>
+        <li class="py-3"><span class="font-mono">class_1_girls</span> to <span class="font-mono">class_12_girls</span> <span class="text-muted">Girls enrolled in each class.</span></li>
+      </ul>
+      <p class="text-sm text-muted mt-4">We added three columns: <span class="font-mono">total_boys</span> and <span class="font-mono">total_girls</span> (the sum of the 12 class columns) and <span class="font-mono">total_enrolment</span> (boys plus girls).</p>
+    </div>
+  </div>
+</section>
+
+<section id="quality" class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 scroll-mt-20" aria-labelledby="quality-heading">
+  <h2 id="quality-heading" class="font-serif text-2xl font-semibold mb-5">Data quality checks</h2>
+  <div class="grid sm:grid-cols-3 gap-8 border-y border-line py-8">
+    <div><p class="font-serif text-4xl font-bold text-brand">0</p><p class="text-muted mt-1">missing values in 30 columns</p></div>
+    <div><p class="font-serif text-4xl font-bold text-brand">0</p><p class="text-muted mt-1">duplicate rows</p></div>
+    <div><p class="font-serif text-4xl font-bold text-brand">0</p><p class="text-muted mt-1">negative enrolment counts</p></div>
+  </div>
+  <p class="mt-6 max-w-3xl"><span class="font-semibold">A note on zeros.</span> 206,383 of the 351,840 class-wise count cells are zero, and 452 rows have a total of zero. For example, a 4-year-old appears only in Class 1. These zeros are recorded values, not missing data, so we kept them. The CSV does not say why a given count is zero.</p>
+</section>
+
+<section id="charts" class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 scroll-mt-20" aria-labelledby="charts-heading">
+  <h2 id="charts-heading" class="font-serif text-2xl font-semibold mb-1">Charts</h2>
+  <p class="text-muted mb-4">Boys are always blue and girls always orange. Hover or tap a bar to see the exact value.</p>
+  
+<article class="grid lg:grid-cols-5 gap-8 py-10 border-t border-line" aria-labelledby="chart1-title">
+  <figure class="lg:col-span-3 ">
+    <figcaption class="mb-3"><span class="font-mono text-sm text-muted">Chart 1</span>
+      <h3 id="chart1-title" class="font-serif text-xl font-semibold">Total recorded enrolment by gender</h3></figcaption>
+    
+    <div class="relative h-72 bg-card border border-line rounded p-3"><canvas id="chart-gender" role="img" aria-label="Bar chart: boys 130.08 million, girls 120.89 million"></canvas></div>
+  </figure>
+  <div class="lg:col-span-2  self-center">
+    <h4 class="text-xs uppercase tracking-widest font-semibold text-brand mb-2">Insight</h4>
+    <p>Boys make up 130,082,625 of the recorded enrolment (51.83%) and girls 120,889,058 (48.17%). The gap is about 9.19 million students.</p>
+  </div>
+</article>
+<article class="grid lg:grid-cols-5 gap-8 py-10 border-t border-line" aria-labelledby="chart2-title">
+  <figure class="lg:col-span-3 lg:order-2">
+    <figcaption class="mb-3"><span class="font-mono text-sm text-muted">Chart 2</span>
+      <h3 id="chart2-title" class="font-serif text-xl font-semibold">Enrolment by class</h3></figcaption>
+    <div class="flex gap-2 mb-3" role="group" aria-label="Choose which gender to show">
+      <button type="button" data-show="both" aria-pressed="true" class="bg-brand text-white text-sm px-4 py-1.5 rounded border border-brand">Both</button>
+      <button type="button" data-show="boys" aria-pressed="false" class="text-sm px-4 py-1.5 rounded border border-brand hover:bg-brand-soft">Boys</button>
+      <button type="button" data-show="girls" aria-pressed="false" class="text-sm px-4 py-1.5 rounded border border-brand hover:bg-brand-soft">Girls</button>
+    </div>
+    <div class="relative h-72 bg-card border border-line rounded p-3"><canvas id="chart-class" role="img" aria-label="Grouped bar chart of boys and girls enrolment in Classes 1 to 12"></canvas></div>
+  </figure>
+  <div class="lg:col-span-2 lg:order-1 self-center">
+    <h4 class="text-xs uppercase tracking-widest font-semibold text-brand mb-2">Insight</h4>
+    <p>Class 1 is the largest class with 25,078,062 students and Class 12 is the smallest with 12,694,854. Totals drop in steps: Class 9 is lower than Class 8, and Class 11 is far lower than Class 10.</p><p class="mt-3">Boys outnumber girls in all 12 classes. Use the buttons to look at one gender at a time.</p>
+  </div>
+</article>
+<article class="grid lg:grid-cols-5 gap-8 py-10 border-t border-line" aria-labelledby="chart3-title">
+  <figure class="lg:col-span-3 ">
+    <figcaption class="mb-3"><span class="font-mono text-sm text-muted">Chart 3</span>
+      <h3 id="chart3-title" class="font-serif text-xl font-semibold">Enrolment by age</h3></figcaption>
+    
+    <div class="relative h-72 bg-card border border-line rounded p-3"><canvas id="chart-age" role="img" aria-label="Line chart of total enrolment for ages 4 to 23, peaking at age 9"></canvas></div>
+  </figure>
+  <div class="lg:col-span-2  self-center">
+    <h4 class="text-xs uppercase tracking-widest font-semibold text-brand mb-2">Insight</h4>
+    <p>Enrolment is highest at age 9 (23,844,370). Ages 6 to 14 together account for about 79% of all recorded enrolment.</p><p class="mt-3">After age 15 the totals fall quickly. Age 22 has the lowest total, 59,230, and age 23 is slightly higher at 69,626. The chart shows counts only, not the reasons behind them.</p>
+  </div>
+</article>
+<article class="grid lg:grid-cols-5 gap-8 py-10 border-t border-line" aria-labelledby="chart4-title">
+  <figure class="lg:col-span-3 lg:order-2">
+    <figcaption class="mb-3"><span class="font-mono text-sm text-muted">Chart 4</span>
+      <h3 id="chart4-title" class="font-serif text-xl font-semibold">Top 10 states by recorded enrolment</h3></figcaption>
+    
+    <div class="relative h-80 md:h-96 bg-card border border-line rounded p-3"><canvas id="chart-states" role="img" aria-label="Stacked horizontal bar chart of boys and girls for the ten states with the highest enrolment"></canvas></div>
+  </figure>
+  <div class="lg:col-span-2 lg:order-1 self-center">
+    <h4 class="text-xs uppercase tracking-widest font-semibold text-brand mb-2">Insight</h4>
+    <p>Uttar Pradesh leads with 45,362,059, followed by Bihar (24,675,490) and Maharashtra (22,174,625). The five largest states hold about half of the national total.</p><p class="mt-3">These are totals, not rates. Larger states have more students simply because they have more people, so this chart does not say which state does better.</p>
+  </div>
+</article>
+<article class="grid lg:grid-cols-5 gap-8 py-10 border-t border-line" aria-labelledby="chart5-title">
+  <figure class="lg:col-span-3 ">
+    <figcaption class="mb-3"><span class="font-mono text-sm text-muted">Chart 5</span>
+      <h3 id="chart5-title" class="font-serif text-xl font-semibold">Girls&rsquo; share of enrolment by class</h3></figcaption>
+    
+    <div class="relative h-72 bg-card border border-line rounded p-3"><canvas id="chart-share" role="img" aria-label="Line chart of the percentage of girls in each class, between 47.6 and 48.9 percent"></canvas></div>
+  </figure>
+  <div class="lg:col-span-2  self-center">
+    <h4 class="text-xs uppercase tracking-widest font-semibold text-brand mb-2">Insight</h4>
+    <p>Girls are between 47.57% and 48.86% of students in every class. The lowest share is in Class 9 and the highest in Class 11.</p><p class="mt-3">The vertical axis starts at 46%, not 0, so small differences look larger than they are. The share never gets near 50%.</p>
+  </div>
+</article>
+</section>
+
+<section id="findings" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 scroll-mt-20" aria-labelledby="findings-heading">
+  <div class="grid lg:grid-cols-2 gap-12 border-t border-line pt-10">
+    <div>
+      <h2 id="findings-heading" class="font-serif text-2xl font-semibold mb-4">Key findings</h2>
+      <ul class="list-disc pl-5 space-y-2 marker:text-brand">
+        <li>14,660 records, 30 columns, 37 states and UTs, 733 districts, ages 4 to 23.</li>
+        <li>No missing values, duplicate rows or negative counts.</li>
+        <li>Total recorded enrolment is 250,971,683: 51.83% boys and 48.17% girls.</li>
+        <li>Class 1 is the largest class and Class 12 the smallest, about half its size.</li>
+        <li>Age 9 has the highest enrolment. Ages 6 to 14 hold about 79% of all students.</li>
+        <li>Uttar Pradesh, Bihar and Maharashtra have the highest state totals.</li>
+        <li>Girls are 47.6% to 48.9% of students in every class.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="font-serif text-2xl font-semibold mb-4">Limitations</h2>
+      <ul class="list-disc pl-5 space-y-2 marker:text-brand text-muted">
+        <li>One academic year only, so no change over time can be shown.</li>
+        <li>Counts, not rates: population size is not taken into account.</li>
+        <li>The data does not explain differences between ages, classes, genders or states.</li>
+        <li>Definitions should be checked against the official dataset documentation.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14" aria-labelledby="figures-heading">
+  <h2 id="figures-heading" class="font-serif text-2xl font-semibold mb-1">Original figures from the EDA report</h2>
+  <p class="text-muted mb-5">The same four views, drawn with Matplotlib in Jupyter Notebook before we rebuilt them as interactive charts above.</p>
+  <div class="grid sm:grid-cols-2 gap-6">
+    <figure><img src="images/eda-gender.png" alt="Bar chart of total recorded enrolment: boys about 130 million, girls about 121 million" class="w-full border border-line rounded bg-white" loading="lazy" width="1260" height="810"><figcaption class="text-sm text-muted mt-2">Total recorded enrolment by gender</figcaption></figure>
+    <figure><img src="images/eda-class.png" alt="Grouped bar chart of boys and girls enrolment for Classes 1 to 12, falling from Class 1 to Class 12" class="w-full border border-line rounded bg-white" loading="lazy" width="1620" height="900"><figcaption class="text-sm text-muted mt-2">Class-wise recorded enrolment</figcaption></figure>
+    <figure><img src="images/eda-age.png" alt="Line chart of total enrolment by age from 4 to 23, peaking at age 9 and falling after age 15" class="w-full border border-line rounded bg-white" loading="lazy" width="1620" height="900"><figcaption class="text-sm text-muted mt-2">Total recorded enrolment by age</figcaption></figure>
+    <figure><img src="images/eda-top-states.png" alt="Horizontal bar chart of the top 10 states by enrolment, led by Uttar Pradesh, Bihar and Maharashtra" class="w-full border border-line rounded bg-white" loading="lazy" width="1620" height="990"><figcaption class="text-sm text-muted mt-2">Top 10 states by recorded enrolment</figcaption></figure>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-line mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-sm text-muted grid md:grid-cols-2 gap-4">
+    <p>FSD I Integrated Project &middot; Prem, Piyush, Raj and Rehan.<br>Submitted to Kalicharan [K.C] Sir.</p>
+    <p>Data: Ministry of Education, Department of School Education and Literacy, Government of India.
+      <a class="underline hover:text-ink" href="https://www.data.gov.in/catalog/enrolment-age-and-class-udise-plus">Enrolment by Age and Class (UDISE Plus)</a>
+      on the OGD Platform India. Figures are recorded counts for 2019&ndash;20 only.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/analysis.js"></script>
+</body>
+</html>

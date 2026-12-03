@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explorer | Enrolment Register</title>
+  <meta name="description" content="Look up school enrolment by state and class, and search, sort and download all 733 districts.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2324493d'/%3E%3Cpath d='M8 9h16v3H8zm0 6h16v3H8zm0 6h10v3H8z' fill='%23f6f3ec'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="border-b border-line bg-paper sticky top-0 z-20">
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between" aria-label="Main">
+    <a href="index.html" class="font-serif font-bold text-lg text-brand py-3">Enrolment Register</a>
+    <button id="menu-button" type="button" class="md:hidden border border-line rounded px-3 py-1.5 text-sm" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div id="menu" class="hidden md:block w-full md:w-auto">
+      <ul class="flex flex-col md:flex-row md:gap-8 pb-3 md:pb-0 text-sm">
+          <li><a href="index.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Home</a></li>
+          <li><a href="database.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Database</a></li>
+          <li><a href="analysis.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Analysis</a></li>
+          <li><a href="explorer.html" class="block py-2 md:py-4 text-brand font-semibold md:border-b-2 md:border-brand" aria-current="page">Explorer</a></li>
+          <li><a href="manage.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Manage</a></li>
+          <li><a href="team.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Team</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 md:pt-16">
+  <p class="text-xs uppercase tracking-widest font-semibold text-brand mb-3">Explorer</p>
+  <h1 class="font-serif text-4xl font-bold">Look up enrolment</h1>
+  <p class="text-lg text-muted mt-4 max-w-3xl">Choose a state and a class to see how many boys and girls are enrolled, then browse every district. All numbers are recorded counts for 2019&ndash;20.</p>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12" aria-labelledby="lookup-heading">
+  <h2 id="lookup-heading" class="font-serif text-2xl font-semibold mb-5">Quick lookup</h2>
+  <div class="grid lg:grid-cols-2 gap-8">
+    <form id="lookup-form" class="bg-card border border-line rounded p-6 space-y-5" novalidate>
+      <div>
+        <label for="lookup-state" class="block text-sm font-semibold mb-1">State or UT</label>
+        <select id="lookup-state" class="w-full border border-line rounded px-3 py-2 bg-white" aria-describedby="state-error">
+          <option value="">Choose a state</option>
+        </select>
+        <p id="state-error" hidden class="text-sm text-red-700 mt-1" role="alert">Please choose a state or UT first.</p>
+      </div>
+      <div>
+        <label for="lookup-class" class="block text-sm font-semibold mb-1">Class</label>
+        <select id="lookup-class" class="w-full border border-line rounded px-3 py-2 bg-white">
+          <option value="all">All classes (1 to 12)</option>
+        </select>
+      </div>
+      <button type="submit" class="bg-brand text-white px-5 py-2.5 rounded font-medium hover:bg-ink">Show enrolment</button>
+    </form>
+
+    <div id="lookup-result" hidden class="border border-brand rounded p-6 bg-brand-soft" aria-live="polite">
+      <h3 id="result-title" class="font-serif text-xl font-semibold mb-4"></h3>
+      <dl class="grid grid-cols-3 gap-4">
+        <div><dt class="text-sm text-muted">Boys</dt><dd id="result-boys" class="font-serif text-2xl font-bold text-boys"></dd></div>
+        <div><dt class="text-sm text-muted">Girls</dt><dd id="result-girls" class="font-serif text-2xl font-bold text-girls"></dd></div>
+        <div><dt class="text-sm text-muted">Total</dt><dd id="result-total" class="font-serif text-2xl font-bold"></dd></div>
+      </dl>
+      <p id="result-note" class="text-sm mt-4"></p>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14" aria-labelledby="districts-heading">
+  <h2 id="districts-heading" class="font-serif text-2xl font-semibold mb-5">District directory</h2>
+
+  <div class="flex flex-col md:flex-row gap-4 md:items-end mb-4">
+    <div class="md:w-72">
+      <label for="search-box" class="block text-sm font-semibold mb-1">Search by district name</label>
+      <input id="search-box" type="search" placeholder="For example, Pune" class="w-full border border-line rounded px-3 py-2 bg-white">
+    </div>
+    <div class="md:w-64">
+      <label for="filter-state" class="block text-sm font-semibold mb-1">State or UT</label>
+      <select id="filter-state" class="w-full border border-line rounded px-3 py-2 bg-white">
+        <option value="">All states</option>
+      </select>
+    </div>
+    <div class="flex gap-2 md:ml-auto">
+      <button id="reset-button" type="button" class="border border-line px-4 py-2 rounded text-sm hover:bg-brand-soft">Reset</button>
+      <button id="download-button" type="button" class="border border-brand text-brand px-4 py-2 rounded text-sm hover:bg-brand-soft">Download CSV</button>
+    </div>
+  </div>
+
+  <p id="count-text" class="text-sm text-muted mb-2" aria-live="polite"></p>
+
+  <div class="overflow-x-auto">
+    <table class="data-table">
+      <caption class="sr-only">Enrolment by district. Use the column headings to sort.</caption>
+      <thead>
+        <tr>
+          <th scope="col" aria-sort="none"><button type="button" data-sort="district">District</button></th>
+          <th scope="col" aria-sort="none"><button type="button" data-sort="state">State / UT</button></th>
+          <th scope="col" class="num" aria-sort="none"><button type="button" data-sort="boys">Boys</button></th>
+          <th scope="col" class="num" aria-sort="none"><button type="button" data-sort="girls">Girls</button></th>
+          <th scope="col" class="num" aria-sort="descending"><button type="button" data-sort="total">Total</button></th>
+          <th scope="col" class="num" aria-sort="none"><button type="button" data-sort="girlShare">Girls&rsquo; share</button></th>
+        </tr>
+      </thead>
+      <tbody id="district-body"></tbody>
+    </table>
+  </div>
+
+  <div class="flex items-center justify-between mt-4">
+    <button id="prev-page" type="button" class="border border-line px-4 py-2 rounded text-sm hover:bg-brand-soft disabled:opacity-40 disabled:hover:bg-transparent">Previous</button>
+    <span id="page-text" class="text-sm text-muted"></span>
+    <button id="next-page" type="button" class="border border-line px-4 py-2 rounded text-sm hover:bg-brand-soft disabled:opacity-40 disabled:hover:bg-transparent">Next</button>
+  </div>
+  <p class="text-sm text-muted mt-6">District totals add up all ages and Classes 1&ndash;12. Names are shown as in the dataset, so a few carry a suffix such as &ldquo;Ii&rdquo; or a state in brackets.</p>
+</section>
+
+</main>
+
+<footer class="border-t border-line mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-sm text-muted grid md:grid-cols-2 gap-4">
+    <p>FSD I Integrated Project &middot; Prem, Piyush, Raj and Rehan.<br>Submitted to Kalicharan [K.C] Sir.</p>
+    <p>Data: Ministry of Education, Department of School Education and Literacy, Government of India.
+      <a class="underline hover:text-ink" href="https://www.data.gov.in/catalog/enrolment-age-and-class-udise-plus">Enrolment by Age and Class (UDISE Plus)</a>
+      on the OGD Platform India. Figures are recorded counts for 2019&ndash;20 only.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/data.js"></script>
+<script src="js/explorer.js"></script>
+</body>
+</html>

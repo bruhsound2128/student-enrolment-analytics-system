@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage | Enrolment Register</title>
+  <meta name="description" content="Search districts and update enrolment counts stored in the MySQL database.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2324493d'/%3E%3Cpath d='M8 9h16v3H8zm0 6h16v3H8zm0 6h10v3H8z' fill='%23f6f3ec'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="border-b border-line bg-paper sticky top-0 z-20">
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between" aria-label="Main">
+    <a href="index.html" class="font-serif font-bold text-lg text-brand py-3">Enrolment Register</a>
+    <button id="menu-button" type="button" class="md:hidden border border-line rounded px-3 py-1.5 text-sm" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div id="menu" class="hidden md:block w-full md:w-auto">
+      <ul class="flex flex-col md:flex-row md:gap-8 pb-3 md:pb-0 text-sm">
+          <li><a href="index.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Home</a></li>
+          <li><a href="database.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Database</a></li>
+          <li><a href="analysis.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Analysis</a></li>
+          <li><a href="explorer.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Explorer</a></li>
+          <li><a href="manage.html" class="block py-2 md:py-4 text-brand font-semibold md:border-b-2 md:border-brand" aria-current="page">Manage</a></li>
+          <li><a href="team.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Team</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 md:pt-16">
+  <p class="text-xs uppercase tracking-widest font-semibold text-brand mb-3">Manage</p>
+  <h1 class="font-serif text-4xl font-bold">Search and update records</h1>
+  <p class="text-lg text-muted mt-4 max-w-3xl">This page reads from and writes to the MySQL database through the Flask backend. Search a district, then change an enrolment count.</p>
+</section>
+
+<section id="offline-note" hidden class="max-w-6xl mx-auto px-4 sm:px-6 pt-10" aria-live="polite">
+  <div class="border border-line bg-card rounded p-6 max-w-2xl">
+    <h2 class="font-serif text-xl font-semibold mb-2">The backend is not running</h2>
+    <p class="text-muted">This page needs the database server. Start it with <span class="font-mono text-sm">python app.py</span> inside the <span class="font-mono text-sm">backend</span> folder, then open <span class="font-mono text-sm">http://localhost:5000/manage.html</span>. The other pages work without it.</p>
+  </div>
+</section>
+
+<div id="manage-content">
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12" aria-labelledby="manage-search-heading">
+  <h2 id="manage-search-heading" class="font-serif text-2xl font-semibold mb-5">Find a district</h2>
+  <form id="manage-search-form" class="flex flex-col md:flex-row gap-4 md:items-end mb-4">
+    <div class="md:w-72">
+      <label for="manage-search" class="block text-sm font-semibold mb-1">District name</label>
+      <input id="manage-search" type="search" placeholder="For example, Pune" class="w-full border border-line rounded px-3 py-2 bg-white">
+    </div>
+    <div class="md:w-64">
+      <label for="manage-state" class="block text-sm font-semibold mb-1">State or UT</label>
+      <select id="manage-state" class="w-full border border-line rounded px-3 py-2 bg-white"><option value="">All states</option></select>
+    </div>
+    <button type="submit" class="bg-brand text-white px-5 py-2 rounded font-medium hover:bg-ink">Search</button>
+  </form>
+  <p id="manage-count" class="text-sm text-muted mb-2" aria-live="polite"></p>
+  <div class="overflow-x-auto">
+    <table class="data-table">
+      <caption class="sr-only">Districts from the database</caption>
+      <thead><tr><th scope="col">District</th><th scope="col">State / UT</th><th scope="col" class="num">Total students</th><th scope="col">Action</th></tr></thead>
+      <tbody id="manage-body"></tbody>
+    </table>
+  </div>
+  <div class="flex items-center justify-between mt-4">
+    <button id="manage-prev" type="button" class="border border-line px-4 py-2 rounded text-sm hover:bg-brand-soft disabled:opacity-40">Previous</button>
+    <span id="manage-page-text" class="text-sm text-muted"></span>
+    <button id="manage-next" type="button" class="border border-line px-4 py-2 rounded text-sm hover:bg-brand-soft disabled:opacity-40">Next</button>
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12">
+  <form id="update-form" hidden class="bg-card border border-brand rounded p-6 max-w-2xl" novalidate>
+    <h2 id="update-title" class="font-serif text-xl font-semibold mb-4"></h2>
+    <div class="grid sm:grid-cols-3 gap-4">
+      <div><label for="update-class" class="block text-sm font-semibold mb-1">Class</label><select id="update-class" class="w-full border border-line rounded px-3 py-2 bg-white"></select></div>
+      <div><label for="update-age" class="block text-sm font-semibold mb-1">Age</label><select id="update-age" class="w-full border border-line rounded px-3 py-2 bg-white"></select></div>
+      <div><label for="update-gender" class="block text-sm font-semibold mb-1">Gender</label><select id="update-gender" class="w-full border border-line rounded px-3 py-2 bg-white"><option>Boys</option><option>Girls</option></select></div>
+    </div>
+    <div class="mt-4 max-w-xs">
+      <label for="update-students" class="block text-sm font-semibold mb-1">Number of students</label>
+      <input id="update-students" type="number" min="0" step="1" class="w-full border border-line rounded px-3 py-2 bg-white">
+    </div>
+    <div class="flex gap-3 mt-5">
+      <button type="button" id="show-current" class="border border-brand text-brand px-4 py-2 rounded text-sm hover:bg-brand-soft">Show current value</button>
+      <button type="submit" class="bg-brand text-white px-5 py-2 rounded text-sm font-medium hover:bg-ink">Save to database</button>
+    </div>
+    <p id="update-message" class="text-sm mt-3" role="status"></p>
+  </form>
+</section>
+</div>
+
+</main>
+
+<footer class="border-t border-line mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-sm text-muted grid md:grid-cols-2 gap-4">
+    <p>FSD I Integrated Project &middot; Prem, Piyush, Raj and Rehan.<br>Submitted to Kalicharan [K.C] Sir.</p>
+    <p>Data: Ministry of Education, Department of School Education and Literacy, Government of India.
+      <a class="underline hover:text-ink" href="https://www.data.gov.in/catalog/enrolment-age-and-class-udise-plus">Enrolment by Age and Class (UDISE Plus)</a>
+      on the OGD Platform India. Figures are recorded counts for 2019&ndash;20 only.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/manage.js"></script>
+</body>
+</html>

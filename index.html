@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Enrolment Register</title>
+  <meta name="description" content="Student Management project: a database design, analysis and explorer for UDISE Plus school enrolment data, 2019-20.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2324493d'/%3E%3Cpath d='M8 9h16v3H8zm0 6h16v3H8zm0 6h10v3H8z' fill='%23f6f3ec'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="border-b border-line bg-paper sticky top-0 z-20">
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between" aria-label="Main">
+    <a href="index.html" class="font-serif font-bold text-lg text-brand py-3">Enrolment Register</a>
+    <button id="menu-button" type="button" class="md:hidden border border-line rounded px-3 py-1.5 text-sm" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div id="menu" class="hidden md:block w-full md:w-auto">
+      <ul class="flex flex-col md:flex-row md:gap-8 pb-3 md:pb-0 text-sm">
+          <li><a href="index.html" class="block py-2 md:py-4 text-brand font-semibold md:border-b-2 md:border-brand" aria-current="page">Home</a></li>
+          <li><a href="database.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Database</a></li>
+          <li><a href="analysis.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Analysis</a></li>
+          <li><a href="explorer.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Explorer</a></li>
+          <li><a href="manage.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Manage</a></li>
+          <li><a href="team.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Team</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 md:pt-20 pb-14">
+  <div class="grid md:grid-cols-12 gap-10 md:gap-14">
+    <div class="md:col-span-7">
+      <p class="text-xs uppercase tracking-widest font-semibold text-brand mb-4">Full Stack Development I &middot; Integrated Project</p>
+      <h1 class="font-serif text-4xl md:text-5xl font-bold leading-tight">Student Management: School Enrolment in India, 2019&ndash;20</h1>
+      <h2 class="font-serif text-xl font-semibold mt-8 mb-2">Problem statement</h2>
+      <p class="text-lg text-muted leading-relaxed">
+        India&rsquo;s schools report how many boys and girls are enrolled in each class, at each age, in every district.
+        Spread over 14,660 rows and 30 columns, that record is hard to read. This project designs a database to store it,
+        analyses what it shows, and gives schools and planners a simple way to look up any state or district.
+      </p>
+      <p class="text-sm text-muted mt-4">The source holds counts per district. It does not contain records of individual students.</p>
+      <div class="flex flex-wrap gap-3 mt-8">
+        <a href="explorer.html" class="bg-brand text-white px-5 py-2.5 rounded font-medium hover:bg-ink">Explore districts</a>
+        <a href="analysis.html" class="border border-brand text-brand px-5 py-2.5 rounded font-medium hover:bg-brand-soft">Read the analysis</a>
+      </div>
+    </div>
+
+    <aside class="md:col-span-5" aria-label="Dataset fact sheet">
+      <div class="bg-card border border-line rounded p-6">
+        <h2 class="font-serif text-lg font-semibold mb-3">Dataset fact sheet</h2>
+        <dl class="text-sm divide-y divide-line">
+          <div class="flex justify-between gap-4 py-2"><dt class="text-muted">Publisher</dt><dd class="text-right">Ministry of Education (UDISE+)</dd></div>
+          <div class="flex justify-between gap-4 py-2"><dt class="text-muted">Academic year</dt><dd>2019&ndash;20</dd></div>
+          <div class="flex justify-between gap-4 py-2"><dt class="text-muted">Records (rows)</dt><dd>14,660</dd></div>
+          <div class="flex justify-between gap-4 py-2"><dt class="text-muted">Columns</dt><dd>30</dd></div>
+          <div class="flex justify-between gap-4 py-2"><dt class="text-muted">States / UTs</dt><dd>37</dd></div>
+          <div class="flex justify-between gap-4 py-2"><dt class="text-muted">Districts</dt><dd>733</dd></div>
+          <div class="flex justify-between gap-4 py-2"><dt class="text-muted">Ages covered</dt><dd>4 to 23 years</dd></div>
+        </dl>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="border-y border-line bg-card" aria-labelledby="glance-heading">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <h2 id="glance-heading" class="font-serif text-2xl font-semibold mb-8">The data at a glance</h2>
+    <div class="grid sm:grid-cols-3 gap-8">
+      <div>
+        <p class="font-serif text-4xl font-bold">250,971,683</p>
+        <p class="text-muted mt-1">recorded enrolment, Classes 1&ndash;12</p>
+      </div>
+      <div>
+        <p class="font-serif text-4xl font-bold text-boys">130,082,625</p>
+        <p class="text-muted mt-1">boys (51.83%)</p>
+      </div>
+      <div>
+        <p class="font-serif text-4xl font-bold text-girls">120,889,058</p>
+        <p class="text-muted mt-1">girls (48.17%)</p>
+      </div>
+    </div>
+    <div class="mt-8 flex h-3 rounded overflow-hidden" role="img" aria-label="Bar showing boys at 51.83 percent and girls at 48.17 percent of enrolment">
+      <div class="bg-boys w-[51.83%]"></div>
+      <div class="bg-girls w-[48.17%]"></div>
+    </div>
+    <p class="text-sm text-muted mt-3">Class 1 is the largest class (25,078,062 students) and Class 12 the smallest (12,694,854). Uttar Pradesh alone has 45,362,059.</p>
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14" aria-labelledby="inside-heading">
+  <h2 id="inside-heading" class="font-serif text-2xl font-semibold mb-6">What is on this site</h2>
+  <ol class="border-y border-line divide-y divide-line">
+    <li>
+      <a href="database.html" class="grid grid-cols-12 gap-4 py-5 px-2 hover:bg-brand-soft">
+        <span class="col-span-2 md:col-span-1 font-mono text-sm text-muted pt-1">01</span>
+        <span class="col-span-10 md:col-span-3 font-serif text-xl font-semibold">Database</span>
+        <span class="col-span-12 md:col-span-8 text-muted">ER diagram, relational schema, sample rows from every table, and six SQL queries with their output.</span>
+      </a>
+    </li>
+    <li>
+      <a href="analysis.html" class="grid grid-cols-12 gap-4 py-5 px-2 hover:bg-brand-soft">
+        <span class="col-span-2 md:col-span-1 font-mono text-sm text-muted pt-1">02</span>
+        <span class="col-span-10 md:col-span-3 font-serif text-xl font-semibold">Analysis</span>
+        <span class="col-span-12 md:col-span-8 text-muted">The dataset described, data quality checks, five charts that each come with a written insight, and the key findings.</span>
+      </a>
+    </li>
+    <li>
+      <a href="explorer.html" class="grid grid-cols-12 gap-4 py-5 px-2 hover:bg-brand-soft">
+        <span class="col-span-2 md:col-span-1 font-mono text-sm text-muted pt-1">03</span>
+        <span class="col-span-10 md:col-span-3 font-serif text-xl font-semibold">Explorer</span>
+        <span class="col-span-12 md:col-span-8 text-muted">Look up enrolment for a state and class, then search, filter, sort and download all 733 districts.</span>
+      </a>
+    </li>
+    <li>
+      <a href="team.html" class="grid grid-cols-12 gap-4 py-5 px-2 hover:bg-brand-soft">
+        <span class="col-span-2 md:col-span-1 font-mono text-sm text-muted pt-1">04</span>
+        <span class="col-span-10 md:col-span-3 font-serif text-xl font-semibold">Team</span>
+        <span class="col-span-12 md:col-span-8 text-muted">Who built what, the tools we used, and how the project files are organised.</span>
+      </a>
+    </li>
+  </ol>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14" aria-labelledby="team-heading">
+  <h2 id="team-heading" class="font-serif text-2xl font-semibold mb-6">Team members</h2>
+  <div class="overflow-x-auto max-w-xl">
+    <table class="data-table">
+      <thead><tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Roll number</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Prem</td><td>SCFU425043</td></tr>
+        <tr><td>2</td><td>Piyush</td><td>SCFU425046</td></tr>
+        <tr><td>3</td><td>Raj</td><td>SCFU425039</td></tr>
+        <tr><td>4</td><td>Rehan</td><td>SCFU425045</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-line mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-sm text-muted grid md:grid-cols-2 gap-4">
+    <p>FSD I Integrated Project &middot; Prem, Piyush, Raj and Rehan.<br>Submitted to Kalicharan [K.C] Sir.</p>
+    <p>Data: Ministry of Education, Department of School Education and Literacy, Government of India.
+      <a class="underline hover:text-ink" href="https://www.data.gov.in/catalog/enrolment-age-and-class-udise-plus">Enrolment by Age and Class (UDISE Plus)</a>
+      on the OGD Platform India. Figures are recorded counts for 2019&ndash;20 only.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

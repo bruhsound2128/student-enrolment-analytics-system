@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team | Enrolment Register</title>
+  <meta name="description" content="The team behind the Enrolment Register project, who built what, and the tools used.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2324493d'/%3E%3Cpath d='M8 9h16v3H8zm0 6h16v3H8zm0 6h10v3H8z' fill='%23f6f3ec'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="border-b border-line bg-paper sticky top-0 z-20">
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between" aria-label="Main">
+    <a href="index.html" class="font-serif font-bold text-lg text-brand py-3">Enrolment Register</a>
+    <button id="menu-button" type="button" class="md:hidden border border-line rounded px-3 py-1.5 text-sm" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div id="menu" class="hidden md:block w-full md:w-auto">
+      <ul class="flex flex-col md:flex-row md:gap-8 pb-3 md:pb-0 text-sm">
+          <li><a href="index.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Home</a></li>
+          <li><a href="database.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Database</a></li>
+          <li><a href="analysis.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Analysis</a></li>
+          <li><a href="explorer.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Explorer</a></li>
+          <li><a href="manage.html" class="block py-2 md:py-4 text-muted hover:text-ink md:border-b-2 md:border-transparent">Manage</a></li>
+          <li><a href="team.html" class="block py-2 md:py-4 text-brand font-semibold md:border-b-2 md:border-brand" aria-current="page">Team</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 md:pt-16">
+  <p class="text-xs uppercase tracking-widest font-semibold text-brand mb-3">About</p>
+  <h1 class="font-serif text-4xl font-bold">The team</h1>
+  <p class="text-lg text-muted mt-4 max-w-2xl">One project across three courses: this website (Full Stack Development I), the database design (DBMS) and the data analysis (Exploratory Data Analysis and Data Visualization).</p>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12" aria-labelledby="roles-heading">
+  <h2 id="roles-heading" class="font-serif text-2xl font-semibold mb-6">Who built what</h2>
+  <!-- EDIT: change the "Built" column so it matches what each member really did. -->
+  <div class="overflow-x-auto">
+    <table class="data-table">
+      <thead><tr><th scope="col">Member</th><th scope="col">Roll number</th><th scope="col">Built</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="font-medium">Prem</th><td>SCFU425043</td><td>Home page, navbar and footer, shared colours and fonts</td></tr>
+        <tr><th scope="row" class="font-medium">Piyush</th><td>SCFU425046</td><td>Analysis page and its charts (Chart.js)</td></tr>
+        <tr><th scope="row" class="font-medium">Raj</th><td>SCFU425039</td><td>Database page: ER diagram, schema, SQL queries and output toggles</td></tr>
+        <tr><th scope="row" class="font-medium">Rehan</th><td>SCFU425045</td><td>Explorer page: lookup form, district search, sort and download</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 grid md:grid-cols-2 gap-12" aria-label="Tools and files">
+  <div>
+    <h2 class="font-serif text-2xl font-semibold mb-4">Tools used</h2>
+    <ul class="divide-y divide-line border-y border-line text-sm">
+      <li class="py-3 flex justify-between gap-4"><span class="font-medium">Website</span><span class="text-muted text-right">HTML, Tailwind CSS, JavaScript</span></li>
+      <li class="py-3 flex justify-between gap-4"><span class="font-medium">Charts on the site</span><span class="text-muted text-right">Chart.js</span></li>
+      <li class="py-3 flex justify-between gap-4"><span class="font-medium">Analysis</span><span class="text-muted text-right">Python: Pandas, NumPy, Matplotlib</span></li>
+      <li class="py-3 flex justify-between gap-4"><span class="font-medium">Analysis environment</span><span class="text-muted text-right">Jupyter Notebook</span></li>
+      <li class="py-3 flex justify-between gap-4"><span class="font-medium">Database</span><span class="text-muted text-right">MySQL (via mysql-connector-python)</span></li>
+    </ul>
+    <p class="text-sm text-muted mt-4">Submitted to Kalicharan [K.C] Sir.</p>
+  </div>
+
+  <div>
+    <h2 class="font-serif text-2xl font-semibold mb-4">How the files are organised</h2>
+<pre class="bg-card border border-line rounded p-4 text-sm font-mono overflow-x-auto" aria-label="Folder structure of the project">student-enrolment-site/
+|-- index.html        Home
+|-- database.html     ER diagram, schema, queries
+|-- analysis.html     Dataset, charts, findings
+|-- explorer.html     Lookup form + district table
+|-- team.html         This page
+|-- css/style.css     Table and focus styles
+|-- js/
+|   |-- tailwind-config.js   Colours and fonts
+|   |-- data.js              Numbers from the CSV
+|   |-- main.js              Menu + number format
+|   |-- database.js          Tabs, show/hide, copy
+|   |-- analysis.js          Five charts
+|   `-- explorer.js          Form + table logic
+`-- images/           Figures from the EDA report</pre>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-line mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-sm text-muted grid md:grid-cols-2 gap-4">
+    <p>FSD I Integrated Project &middot; Prem, Piyush, Raj and Rehan.<br>Submitted to Kalicharan [K.C] Sir.</p>
+    <p>Data: Ministry of Education, Department of School Education and Literacy, Government of India.
+      <a class="underline hover:text-ink" href="https://www.data.gov.in/catalog/enrolment-age-and-class-udise-plus">Enrolment by Age and Class (UDISE Plus)</a>
+      on the OGD Platform India. Figures are recorded counts for 2019&ndash;20 only.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
