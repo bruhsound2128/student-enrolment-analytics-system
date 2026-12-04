@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- HEAD: metadata, page title, external libraries, fonts and shared CSS are loaded here. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,11 +14,15 @@
   <script src="js/tailwind-config.js"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
+<!-- BODY: contains the visible page. Tailwind utility classes on body establish the default page background, text colour and font. -->
 <body class="bg-paper text-ink font-sans antialiased">
 <a href="#main" class="skip-link">Skip to content</a>
+<!-- SHARED HEADER: provides consistent navigation and identifies the active Team page. -->
 <header class="border-b border-line bg-paper sticky top-0 z-20">
+  <!-- NAVIGATION: contains links to another page or a location within this page. aria-label distinguishes this navigation group from other nav elements. -->
   <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between" aria-label="Main">
     <a href="index.html" class="font-serif font-bold text-lg text-brand py-3">Enrolment Register</a>
+    <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
     <button id="menu-button" type="button" class="md:hidden border border-line rounded px-3 py-1.5 text-sm" aria-expanded="false" aria-controls="menu">Menu</button>
     <div id="menu" class="hidden md:block w-full md:w-auto">
       <ul class="flex flex-col md:flex-row md:gap-8 pb-3 md:pb-0 text-sm">
@@ -32,18 +37,24 @@
   </nav>
 </header>
 
+<!-- TEAM PAGE CONTENT: introduces contributors, project responsibilities and implementation structure. -->
 <main id="main">
 
+<!-- CONTENT SECTION: groups related team/project information under a meaningful heading. -->
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
 <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 md:pt-16">
   <p class="text-xs uppercase tracking-widest font-semibold text-brand mb-3">About</p>
   <h1 class="font-serif text-4xl font-bold">The team</h1>
   <p class="text-lg text-muted mt-4 max-w-2xl">One project across three courses: this website (Full Stack Development I), the database design (DBMS) and the data analysis (Exploratory Data Analysis and Data Visualization).</p>
 </section>
 
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
+
 <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12" aria-labelledby="roles-heading">
   <h2 id="roles-heading" class="font-serif text-2xl font-semibold mb-6">Who built what</h2>
   <!-- EDIT: change the "Built" column so it matches what each member really did. -->
   <div class="overflow-x-auto">
+    <!-- TABLE: presents related records in rows and columns. thead labels the columns, tbody holds the records, and scoped th cells identify headers. -->
     <table class="data-table">
       <thead><tr><th scope="col">Member</th><th scope="col">Roll number</th><th scope="col">Built</th></tr></thead>
       <tbody>
@@ -55,6 +66,8 @@
     </table>
   </div>
 </section>
+
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
 
 <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 grid md:grid-cols-2 gap-12" aria-label="Tools and files">
   <div>
@@ -71,6 +84,7 @@
 
   <div>
     <h2 class="font-serif text-2xl font-semibold mb-4">How the files are organised</h2>
+<!-- PRE: preserves whitespace and line breaks, useful for showing SQL/code exactly as formatted. -->
 <pre class="bg-card border border-line rounded p-4 text-sm font-mono overflow-x-auto" aria-label="Folder structure of the project">student-enrolment-site/
 |-- index.html        Home
 |-- database.html     ER diagram, schema, queries
@@ -91,6 +105,8 @@
 
 </main>
 
+<!-- FOOTER: project submission and dataset attribution. -->
+<!-- FOOTER: closing information for the page/section, commonly source attribution and project credits. -->
 <footer class="border-t border-line mt-20">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-sm text-muted grid md:grid-cols-2 gap-4">
     <p>FSD I Integrated Project &middot; Prem, Piyush, Raj and Rehan.<br>Submitted to Kalicharan [K.C] Sir.</p>
@@ -100,6 +116,7 @@
   </div>
 </footer>
 
+<!-- Shared responsive navigation and number formatting behaviour. -->
 <script src="js/main.js"></script>
 </body>
 </html>

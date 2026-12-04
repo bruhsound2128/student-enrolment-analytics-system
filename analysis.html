@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- HEAD: metadata, page title, external libraries, fonts and shared CSS are loaded here. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,11 +14,15 @@
   <script src="js/tailwind-config.js"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
+<!-- BODY: contains the visible page. Tailwind utility classes on body establish the default page background, text colour and font. -->
 <body class="bg-paper text-ink font-sans antialiased">
 <a href="#main" class="skip-link">Skip to content</a>
+<!-- SHARED SITE NAVIGATION: links the analysis page to the other parts of the integrated project. -->
 <header class="border-b border-line bg-paper sticky top-0 z-20">
+  <!-- NAVIGATION: contains links to another page or a location within this page. aria-label distinguishes this navigation group from other nav elements. -->
   <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between" aria-label="Main">
     <a href="index.html" class="font-serif font-bold text-lg text-brand py-3">Enrolment Register</a>
+    <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
     <button id="menu-button" type="button" class="md:hidden border border-line rounded px-3 py-1.5 text-sm" aria-expanded="false" aria-controls="menu">Menu</button>
     <div id="menu" class="hidden md:block w-full md:w-auto">
       <ul class="flex flex-col md:flex-row md:gap-8 pb-3 md:pb-0 text-sm">
@@ -32,12 +37,16 @@
   </nav>
 </header>
 
+<!-- ANALYSIS PAGE CONTENT: the page moves from dataset context to visual evidence and then written interpretation. -->
 <main id="main">
 
+<!-- ANALYSIS SECTION: each section groups one topic (dataset overview, chart group or findings) to keep the report readable. -->
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
 <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 md:pt-16">
   <p class="text-xs uppercase tracking-widest font-semibold text-brand mb-3">Analysis</p>
   <h1 class="font-serif text-4xl font-bold">What the enrolment data shows</h1>
   <p class="text-lg text-muted mt-4 max-w-3xl">An exploratory analysis of school enrolment by age, class, gender and state for 2019&ndash;20. It describes the recorded counts. It does not explain why they differ.</p>
+  <!-- NAVIGATION: contains links to another page or a location within this page. aria-label distinguishes this navigation group from other nav elements. -->
   <nav class="mt-6 text-sm flex flex-wrap gap-x-6 gap-y-2" aria-label="On this page">
     <a class="text-brand underline" href="#dataset">Dataset</a>
     <a class="text-brand underline" href="#quality">Data quality</a>
@@ -45,6 +54,8 @@
     <a class="text-brand underline" href="#findings">Key findings</a>
   </nav>
 </section>
+
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
 
 <section id="dataset" class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 scroll-mt-20" aria-labelledby="dataset-heading">
   <h2 id="dataset-heading" class="font-serif text-2xl font-semibold mb-5">Dataset description</h2>
@@ -64,6 +75,8 @@
   </div>
 </section>
 
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
+
 <section id="quality" class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 scroll-mt-20" aria-labelledby="quality-heading">
   <h2 id="quality-heading" class="font-serif text-2xl font-semibold mb-5">Data quality checks</h2>
   <div class="grid sm:grid-cols-3 gap-8 border-y border-line py-8">
@@ -74,29 +87,39 @@
   <p class="mt-6 max-w-3xl"><span class="font-semibold">A note on zeros.</span> 206,383 of the 351,840 class-wise count cells are zero, and 452 rows have a total of zero. For example, a 4-year-old appears only in Class 1. These zeros are recorded values, not missing data, so we kept them. The CSV does not say why a given count is zero.</p>
 </section>
 
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
+
 <section id="charts" class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 scroll-mt-20" aria-labelledby="charts-heading">
   <h2 id="charts-heading" class="font-serif text-2xl font-semibold mb-1">Charts</h2>
   <p class="text-muted mb-4">Boys are always blue and girls always orange. Hover or tap a bar to see the exact value.</p>
+  
+<!-- ARTICLE: one independent item (such as a SQL query example) with its own heading and supporting content. -->
   
 <article class="grid lg:grid-cols-5 gap-8 py-10 border-t border-line" aria-labelledby="chart1-title">
   <figure class="lg:col-span-3 ">
     <figcaption class="mb-3"><span class="font-mono text-sm text-muted">Chart 1</span>
       <h3 id="chart1-title" class="font-serif text-xl font-semibold">Total recorded enrolment by gender</h3></figcaption>
     
-    <div class="relative h-72 bg-card border border-line rounded p-3"><canvas id="chart-gender" role="img" aria-label="Bar chart: boys 130.08 million, girls 120.89 million"></canvas></div>
+    <div class="relative h-72 bg-card border border-line rounded p-3"><!-- CHART CANVAS: Chart.js draws the graph into this canvas. Its id must match the element id requested in analysis.js. -->
+<!-- CANVAS: blank drawing surface; Chart.js uses the id to locate where it should render a chart. -->
+<canvas id="chart-gender" role="img" aria-label="Bar chart: boys 130.08 million, girls 120.89 million"></canvas></div>
   </figure>
   <div class="lg:col-span-2  self-center">
     <h4 class="text-xs uppercase tracking-widest font-semibold text-brand mb-2">Insight</h4>
     <p>Boys make up 130,082,625 of the recorded enrolment (51.83%) and girls 120,889,058 (48.17%). The gap is about 9.19 million students.</p>
   </div>
 </article>
+<!-- ARTICLE: one independent item (such as a SQL query example) with its own heading and supporting content. -->
 <article class="grid lg:grid-cols-5 gap-8 py-10 border-t border-line" aria-labelledby="chart2-title">
   <figure class="lg:col-span-3 lg:order-2">
     <figcaption class="mb-3"><span class="font-mono text-sm text-muted">Chart 2</span>
       <h3 id="chart2-title" class="font-serif text-xl font-semibold">Enrolment by class</h3></figcaption>
     <div class="flex gap-2 mb-3" role="group" aria-label="Choose which gender to show">
+      <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
       <button type="button" data-show="both" aria-pressed="true" class="bg-brand text-white text-sm px-4 py-1.5 rounded border border-brand">Both</button>
+      <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
       <button type="button" data-show="boys" aria-pressed="false" class="text-sm px-4 py-1.5 rounded border border-brand hover:bg-brand-soft">Boys</button>
+      <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
       <button type="button" data-show="girls" aria-pressed="false" class="text-sm px-4 py-1.5 rounded border border-brand hover:bg-brand-soft">Girls</button>
     </div>
     <div class="relative h-72 bg-card border border-line rounded p-3"><canvas id="chart-class" role="img" aria-label="Grouped bar chart of boys and girls enrolment in Classes 1 to 12"></canvas></div>
@@ -106,6 +129,7 @@
     <p>Class 1 is the largest class with 25,078,062 students and Class 12 is the smallest with 12,694,854. Totals drop in steps: Class 9 is lower than Class 8, and Class 11 is far lower than Class 10.</p><p class="mt-3">Boys outnumber girls in all 12 classes. Use the buttons to look at one gender at a time.</p>
   </div>
 </article>
+<!-- ARTICLE: one independent item (such as a SQL query example) with its own heading and supporting content. -->
 <article class="grid lg:grid-cols-5 gap-8 py-10 border-t border-line" aria-labelledby="chart3-title">
   <figure class="lg:col-span-3 ">
     <figcaption class="mb-3"><span class="font-mono text-sm text-muted">Chart 3</span>
@@ -118,6 +142,7 @@
     <p>Enrolment is highest at age 9 (23,844,370). Ages 6 to 14 together account for about 79% of all recorded enrolment.</p><p class="mt-3">After age 15 the totals fall quickly. Age 22 has the lowest total, 59,230, and age 23 is slightly higher at 69,626. The chart shows counts only, not the reasons behind them.</p>
   </div>
 </article>
+<!-- ARTICLE: one independent item (such as a SQL query example) with its own heading and supporting content. -->
 <article class="grid lg:grid-cols-5 gap-8 py-10 border-t border-line" aria-labelledby="chart4-title">
   <figure class="lg:col-span-3 lg:order-2">
     <figcaption class="mb-3"><span class="font-mono text-sm text-muted">Chart 4</span>
@@ -130,6 +155,7 @@
     <p>Uttar Pradesh leads with 45,362,059, followed by Bihar (24,675,490) and Maharashtra (22,174,625). The five largest states hold about half of the national total.</p><p class="mt-3">These are totals, not rates. Larger states have more students simply because they have more people, so this chart does not say which state does better.</p>
   </div>
 </article>
+<!-- ARTICLE: one independent item (such as a SQL query example) with its own heading and supporting content. -->
 <article class="grid lg:grid-cols-5 gap-8 py-10 border-t border-line" aria-labelledby="chart5-title">
   <figure class="lg:col-span-3 ">
     <figcaption class="mb-3"><span class="font-mono text-sm text-muted">Chart 5</span>
@@ -143,6 +169,8 @@
   </div>
 </article>
 </section>
+
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
 
 <section id="findings" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 scroll-mt-20" aria-labelledby="findings-heading">
   <div class="grid lg:grid-cols-2 gap-12 border-t border-line pt-10">
@@ -170,6 +198,8 @@
   </div>
 </section>
 
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
+
 <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14" aria-labelledby="figures-heading">
   <h2 id="figures-heading" class="font-serif text-2xl font-semibold mb-1">Original figures from the EDA report</h2>
   <p class="text-muted mb-5">The same four views, drawn with Matplotlib in Jupyter Notebook before we rebuilt them as interactive charts above.</p>
@@ -183,6 +213,8 @@
 
 </main>
 
+<!-- FOOTER: provides team attribution and the source citation for the enrolment dataset. -->
+<!-- FOOTER: closing information for the page/section, commonly source attribution and project credits. -->
 <footer class="border-t border-line mt-20">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-sm text-muted grid md:grid-cols-2 gap-4">
     <p>FSD I Integrated Project &middot; Prem, Piyush, Raj and Rehan.<br>Submitted to Kalicharan [K.C] Sir.</p>
@@ -194,7 +226,9 @@
 
 <script src="js/main.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<!-- Load the pre-aggregated dataset first; analysis.js depends on the global enrolmentData object created here. -->
 <script src="js/data.js"></script>
+<!-- After data.js has run, analysis.js can read its totals and arrays to construct the five Chart.js visualisations. -->
 <script src="js/analysis.js"></script>
 </body>
 </html>

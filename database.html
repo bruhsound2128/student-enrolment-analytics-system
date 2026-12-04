@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- HEAD: metadata, page title, external libraries, fonts and shared CSS are loaded here. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,11 +14,15 @@
   <script src="js/tailwind-config.js"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
+<!-- BODY: contains the visible page. Tailwind utility classes on body establish the default page background, text colour and font. -->
 <body class="bg-paper text-ink font-sans antialiased">
 <a href="#main" class="skip-link">Skip to content</a>
+<!-- SHARED HEADER: navigation is repeated across pages. The current page link is marked aria-current="page" for accessibility. -->
 <header class="border-b border-line bg-paper sticky top-0 z-20">
+  <!-- NAVIGATION: contains links to another page or a location within this page. aria-label distinguishes this navigation group from other nav elements. -->
   <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between" aria-label="Main">
     <a href="index.html" class="font-serif font-bold text-lg text-brand py-3">Enrolment Register</a>
+    <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
     <button id="menu-button" type="button" class="md:hidden border border-line rounded px-3 py-1.5 text-sm" aria-expanded="false" aria-controls="menu">Menu</button>
     <div id="menu" class="hidden md:block w-full md:w-auto">
       <ul class="flex flex-col md:flex-row md:gap-8 pb-3 md:pb-0 text-sm">
@@ -32,7 +37,10 @@
   </nav>
 </header>
 
+<!-- MAIN PAGE CONTENT: database documentation is grouped into independently addressable sections. -->
 <main id="main">
+
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
 
 <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 md:pt-16">
   <p class="text-xs uppercase tracking-widest font-semibold text-brand mb-3">Database</p>
@@ -41,6 +49,7 @@
     The original CSV is one wide table with 30 columns, including 24 class columns such as <span class="font-mono text-base">class_1_boys</span>.
     We split it into four related tables so that each fact is stored once. The 24 class columns become rows of a single <span class="font-mono text-base">enrolment</span> table.
   </p>
+  <!-- NAVIGATION: contains links to another page or a location within this page. aria-label distinguishes this navigation group from other nav elements. -->
   <nav class="mt-6 text-sm flex flex-wrap gap-x-6 gap-y-2" aria-label="On this page">
     <a class="text-brand underline" href="#er">ER diagram</a>
     <a class="text-brand underline" href="#schema">Relational schema</a>
@@ -49,6 +58,8 @@
   </nav>
 </section>
 
+<!-- ER DIAGRAM SECTION: the SVG below is a scalable diagram of entities and one-to-many relationships. Text labels identify keys and attributes. -->
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
 <section id="er" class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 scroll-mt-20" aria-labelledby="er-heading">
   <h2 id="er-heading" class="font-serif text-2xl font-semibold mb-2">ER diagram</h2>
   <p class="text-muted mb-5 max-w-3xl">PK marks a primary key and FK a foreign key. The numbers show the relationship: 1 state has N districts, 1 district has N enrolment records, and 1 class level is used by N enrolment records.</p>
@@ -60,9 +71,12 @@
   </div>
 </section>
 
+<!-- RELATIONAL SCHEMA SECTION: shows the compact relation notation and column-by-column descriptions of each MySQL table. -->
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
 <section id="schema" class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 scroll-mt-20" aria-labelledby="schema-heading">
   <h2 id="schema-heading" class="font-serif text-2xl font-semibold mb-2">Relational schema</h2>
   <p class="text-muted mb-5">Short form first, then every column.</p>
+<!-- PRE: preserves whitespace and line breaks, useful for showing SQL/code exactly as formatted. -->
 <pre class="bg-card border border-line rounded p-4 text-sm font-mono overflow-x-auto mb-8" aria-label="Relational schema in short form">state       (<u>state_cd</u>, state_name)
 district    (<u>district_cd</u>, district_name, state_cd -&gt; state)
 class_level (<u>class_no</u>, school_stage)
@@ -86,44 +100,58 @@ enrolment   (<u>enrolment_id</u>, district_cd -&gt; district, class_no -&gt; cla
 </div></div>
 </section>
 
+<!-- SAMPLE DATA SECTION: tab buttons select which sample table is visible. data-tab/data-panel attributes are read by database.js. -->
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
 <section id="samples" class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 scroll-mt-20" aria-labelledby="samples-heading">
   <h2 id="samples-heading" class="font-serif text-2xl font-semibold mb-5">Sample data</h2>
   <div role="tablist" aria-label="Choose a table" class="flex overflow-x-auto border-b border-line mb-5"><button type="button" role="tab" data-tab="state" aria-selected="true" class="px-4 py-2 border-b-2 border-brand text-brand hover:text-ink font-mono text-sm whitespace-nowrap">state</button><button type="button" role="tab" data-tab="district" aria-selected="false" class="px-4 py-2 border-b-2 border-transparent text-muted hover:text-ink font-mono text-sm whitespace-nowrap">district</button><button type="button" role="tab" data-tab="class_level" aria-selected="false" class="px-4 py-2 border-b-2 border-transparent text-muted hover:text-ink font-mono text-sm whitespace-nowrap">class_level</button><button type="button" role="tab" data-tab="enrolment" aria-selected="false" class="px-4 py-2 border-b-2 border-transparent text-muted hover:text-ink font-mono text-sm whitespace-nowrap">enrolment</button></div>
   <div data-panel="state"><p class="text-sm text-muted mb-3">First rows of <span class="font-mono">state</span>. The full table has 37 rows.</p><div class="overflow-x-auto"><table class="data-table"><thead><tr><th scope="col">state_cd</th><th scope="col">state_name</th></tr></thead><tbody><tr><td>1</td><td>Jammu & Kashmir</td></tr><tr><td>2</td><td>Himachal Pradesh</td></tr><tr><td>3</td><td>Punjab</td></tr><tr><td>4</td><td>Chandigarh</td></tr><tr><td>5</td><td>Uttarakhand</td></tr><tr><td>6</td><td>Haryana</td></tr></tbody></table></div></div><div data-panel="district" hidden><p class="text-sm text-muted mb-3">First rows of <span class="font-mono">district</span>. The full table has 733 rows.</p><div class="overflow-x-auto"><table class="data-table"><thead><tr><th scope="col">district_cd</th><th scope="col">district_name</th><th scope="col">state_cd</th></tr></thead><tbody><tr><td>101</td><td>Kupwara</td><td>1</td></tr><tr><td>102</td><td>Baramula</td><td>1</td></tr><tr><td>103</td><td>Srinagar</td><td>1</td></tr><tr><td>104</td><td>Badgam</td><td>1</td></tr><tr><td>105</td><td>Pulwama</td><td>1</td></tr><tr><td>106</td><td>Anantnag</td><td>1</td></tr></tbody></table></div></div><div data-panel="class_level" hidden><p class="text-sm text-muted mb-3">First rows of <span class="font-mono">class_level</span>. The full table has 12 rows.</p><div class="overflow-x-auto"><table class="data-table"><thead><tr><th scope="col">class_no</th><th scope="col">school_stage</th></tr></thead><tbody><tr><td>1</td><td>Primary</td></tr><tr><td>2</td><td>Primary</td></tr><tr><td>3</td><td>Primary</td></tr><tr><td>4</td><td>Primary</td></tr><tr><td>5</td><td>Primary</td></tr><tr><td>6</td><td>Upper primary</td></tr><tr><td>7</td><td>Upper primary</td></tr><tr><td>8</td><td>Upper primary</td></tr><tr><td>9</td><td>Secondary</td></tr><tr><td>10</td><td>Secondary</td></tr><tr><td>11</td><td>Senior secondary</td></tr><tr><td>12</td><td>Senior secondary</td></tr></tbody></table></div></div><div data-panel="enrolment" hidden><p class="text-sm text-muted mb-3">First rows of <span class="font-mono">enrolment</span>. The full table has 351,840 rows.</p><div class="overflow-x-auto"><table class="data-table"><thead><tr><th scope="col">enrolment_id</th><th scope="col">district_cd</th><th scope="col">class_no</th><th scope="col">age</th><th scope="col">gender</th><th scope="col" class="num">students</th></tr></thead><tbody><tr><td>1</td><td>101</td><td>1</td><td>4</td><td>Boys</td><td class="num">2,195</td></tr><tr><td>2</td><td>101</td><td>1</td><td>4</td><td>Girls</td><td class="num">1,940</td></tr><tr><td>25</td><td>102</td><td>1</td><td>4</td><td>Boys</td><td class="num">1,077</td></tr><tr><td>26</td><td>102</td><td>1</td><td>4</td><td>Girls</td><td class="num">1,007</td></tr><tr><td>49</td><td>103</td><td>1</td><td>4</td><td>Boys</td><td class="num">439</td></tr><tr><td>50</td><td>103</td><td>1</td><td>4</td><td>Girls</td><td class="num">423</td></tr><tr><td>73</td><td>104</td><td>1</td><td>4</td><td>Boys</td><td class="num">1,768</td></tr><tr><td>74</td><td>104</td><td>1</td><td>4</td><td>Girls</td><td class="num">1,569</td></tr></tbody></table></div></div>
 </section>
 
+<!-- SQL QUERY SECTION: each article pairs an example query with its result table. Buttons reveal results or copy the SQL text. -->
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
 <section id="queries" class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 scroll-mt-20" aria-labelledby="queries-heading">
   <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
     <div>
       <h2 id="queries-heading" class="font-serif text-2xl font-semibold">SQL queries</h2>
       <p class="text-muted mt-1">Six queries run on this schema. The outputs are real results, matching the totals in the analysis.</p>
     </div>
+    <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
     <button id="toggle-all" type="button" class="border border-brand text-brand text-sm px-4 py-2 rounded hover:bg-brand-soft">Show all outputs</button>
   </div>
   
+<!-- ONE QUERY EXAMPLE: the SQL is inside a code element; its output panel is hidden until the matching button is clicked. -->
+<!-- Query card: the query title explains the question, the SQL block shows the command, and the output table shows its result. -->
+<!-- ARTICLE: one independent item (such as a SQL query example) with its own heading and supporting content. -->
 <article class="py-8 border-t border-line" aria-labelledby="q1-title">
   <p class="font-mono text-sm text-muted">Query 1</p>
   <h3 id="q1-title" class="font-serif text-xl font-semibold">Total students by gender</h3>
   <p class="text-muted mt-1 mb-4">How many boys and how many girls are enrolled in all?</p>
   <div class="grid lg:grid-cols-2 gap-6">
     <div>
+      <!-- PRE: preserves whitespace and line breaks, useful for showing SQL/code exactly as formatted. -->
       <pre class="bg-ink text-paper rounded p-4 text-sm font-mono overflow-x-auto"><code id="q1-sql">SELECT gender, SUM(students) AS total_students
 FROM enrolment
 GROUP BY gender;</code></pre>
       <div class="flex gap-2 mt-3">
+        <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
         <button type="button" data-target="q1-out" aria-expanded="false" class="bg-brand text-white text-sm px-4 py-1.5 rounded hover:bg-ink">Show output</button>
+        <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
         <button type="button" data-copy="q1-sql" class="border border-line text-sm px-4 py-1.5 rounded hover:bg-brand-soft">Copy SQL</button>
       </div>
     </div>
     <div id="q1-out" hidden class="overflow-x-auto self-start"><table class="data-table"><thead><tr><th scope="col">gender</th><th scope="col" class="num">total_students</th></tr></thead><tbody><tr><td>Boys</td><td class="num">130,082,625</td></tr><tr><td>Girls</td><td class="num">120,889,058</td></tr></tbody></table></div>
   </div>
 </article>
+<!-- Query card: the query title explains the question, the SQL block shows the command, and the output table shows its result. -->
+<!-- ARTICLE: one independent item (such as a SQL query example) with its own heading and supporting content. -->
 <article class="py-8 border-t border-line" aria-labelledby="q2-title">
   <p class="font-mono text-sm text-muted">Query 2</p>
   <h3 id="q2-title" class="font-serif text-xl font-semibold">Five states with the most students</h3>
   <p class="text-muted mt-1 mb-4">Which five states have the highest enrolment? This joins three tables.</p>
   <div class="grid lg:grid-cols-2 gap-6">
     <div>
+      <!-- PRE: preserves whitespace and line breaks, useful for showing SQL/code exactly as formatted. -->
       <pre class="bg-ink text-paper rounded p-4 text-sm font-mono overflow-x-auto"><code id="q2-sql">SELECT s.state_name, SUM(e.students) AS total_students
 FROM enrolment e
 JOIN district d ON e.district_cd = d.district_cd
@@ -132,57 +160,72 @@ GROUP BY s.state_name
 ORDER BY total_students DESC
 LIMIT 5;</code></pre>
       <div class="flex gap-2 mt-3">
+        <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
         <button type="button" data-target="q2-out" aria-expanded="false" class="bg-brand text-white text-sm px-4 py-1.5 rounded hover:bg-ink">Show output</button>
+        <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
         <button type="button" data-copy="q2-sql" class="border border-line text-sm px-4 py-1.5 rounded hover:bg-brand-soft">Copy SQL</button>
       </div>
     </div>
     <div id="q2-out" hidden class="overflow-x-auto self-start"><table class="data-table"><thead><tr><th scope="col">state_name</th><th scope="col" class="num">total_students</th></tr></thead><tbody><tr><td>Uttar Pradesh</td><td class="num">45,362,059</td></tr><tr><td>Bihar</td><td class="num">24,675,490</td></tr><tr><td>Maharashtra</td><td class="num">22,174,625</td></tr><tr><td>West Bengal</td><td class="num">16,991,969</td></tr><tr><td>Rajasthan</td><td class="num">16,775,668</td></tr></tbody></table></div>
   </div>
 </article>
+<!-- Query card: the query title explains the question, the SQL block shows the command, and the output table shows its result. -->
+<!-- ARTICLE: one independent item (such as a SQL query example) with its own heading and supporting content. -->
 <article class="py-8 border-t border-line" aria-labelledby="q3-title">
   <p class="font-mono text-sm text-muted">Query 3</p>
   <h3 id="q3-title" class="font-serif text-xl font-semibold">Students in each class</h3>
   <p class="text-muted mt-1 mb-4">How many students are there in each of the 12 classes, with the stage each belongs to?</p>
   <div class="grid lg:grid-cols-2 gap-6">
     <div>
+      <!-- PRE: preserves whitespace and line breaks, useful for showing SQL/code exactly as formatted. -->
       <pre class="bg-ink text-paper rounded p-4 text-sm font-mono overflow-x-auto"><code id="q3-sql">SELECT c.class_no, c.school_stage, SUM(e.students) AS total_students
 FROM enrolment e
 JOIN class_level c ON e.class_no = c.class_no
 GROUP BY c.class_no, c.school_stage
 ORDER BY c.class_no;</code></pre>
       <div class="flex gap-2 mt-3">
+        <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
         <button type="button" data-target="q3-out" aria-expanded="false" class="bg-brand text-white text-sm px-4 py-1.5 rounded hover:bg-ink">Show output</button>
+        <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
         <button type="button" data-copy="q3-sql" class="border border-line text-sm px-4 py-1.5 rounded hover:bg-brand-soft">Copy SQL</button>
       </div>
     </div>
     <div id="q3-out" hidden class="overflow-x-auto self-start"><table class="data-table"><thead><tr><th scope="col" class="num">class_no</th><th scope="col">school_stage</th><th scope="col" class="num">total_students</th></tr></thead><tbody><tr><td class="num">1</td><td>Primary</td><td class="num">25,078,062</td></tr><tr><td class="num">2</td><td>Primary</td><td class="num">24,617,718</td></tr><tr><td class="num">3</td><td>Primary</td><td class="num">24,304,294</td></tr><tr><td class="num">4</td><td>Primary</td><td class="num">23,915,946</td></tr><tr><td class="num">5</td><td>Primary</td><td class="num">23,770,683</td></tr><tr><td class="num">6</td><td>Upper primary</td><td class="num">21,812,959</td></tr><tr><td class="num">7</td><td>Upper primary</td><td class="num">21,524,651</td></tr><tr><td class="num">8</td><td>Upper primary</td><td class="num">21,535,777</td></tr><tr><td class="num">9</td><td>Secondary</td><td class="num">20,025,640</td></tr><tr><td class="num">10</td><td>Secondary</td><td class="num">18,438,793</td></tr><tr><td class="num">11</td><td>Senior secondary</td><td class="num">13,252,306</td></tr><tr><td class="num">12</td><td>Senior secondary</td><td class="num">12,694,854</td></tr></tbody></table></div>
   </div>
 </article>
+<!-- Query card: the query title explains the question, the SQL block shows the command, and the output table shows its result. -->
+<!-- ARTICLE: one independent item (such as a SQL query example) with its own heading and supporting content. -->
 <article class="py-8 border-t border-line" aria-labelledby="q4-title">
   <p class="font-mono text-sm text-muted">Query 4</p>
   <h3 id="q4-title" class="font-serif text-xl font-semibold">Five busiest ages</h3>
   <p class="text-muted mt-1 mb-4">Which ages have the largest number of enrolled students?</p>
   <div class="grid lg:grid-cols-2 gap-6">
     <div>
+      <!-- PRE: preserves whitespace and line breaks, useful for showing SQL/code exactly as formatted. -->
       <pre class="bg-ink text-paper rounded p-4 text-sm font-mono overflow-x-auto"><code id="q4-sql">SELECT age, SUM(students) AS total_students
 FROM enrolment
 GROUP BY age
 ORDER BY total_students DESC
 LIMIT 5;</code></pre>
       <div class="flex gap-2 mt-3">
+        <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
         <button type="button" data-target="q4-out" aria-expanded="false" class="bg-brand text-white text-sm px-4 py-1.5 rounded hover:bg-ink">Show output</button>
+        <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
         <button type="button" data-copy="q4-sql" class="border border-line text-sm px-4 py-1.5 rounded hover:bg-brand-soft">Copy SQL</button>
       </div>
     </div>
     <div id="q4-out" hidden class="overflow-x-auto self-start"><table class="data-table"><thead><tr><th scope="col" class="num">age</th><th scope="col" class="num">total_students</th></tr></thead><tbody><tr><td class="num">9</td><td class="num">23,844,370</td></tr><tr><td class="num">10</td><td class="num">23,419,825</td></tr><tr><td class="num">8</td><td class="num">23,380,968</td></tr><tr><td class="num">7</td><td class="num">23,372,563</td></tr><tr><td class="num">12</td><td class="num">21,929,888</td></tr></tbody></table></div>
   </div>
 </article>
+<!-- Query card: the query title explains the question, the SQL block shows the command, and the output table shows its result. -->
+<!-- ARTICLE: one independent item (such as a SQL query example) with its own heading and supporting content. -->
 <article class="py-8 border-t border-line" aria-labelledby="q5-title">
   <p class="font-mono text-sm text-muted">Query 5</p>
   <h3 id="q5-title" class="font-serif text-xl font-semibold">Top districts of one state</h3>
   <p class="text-muted mt-1 mb-4">Which five districts of Maharashtra have the most students?</p>
   <div class="grid lg:grid-cols-2 gap-6">
     <div>
+      <!-- PRE: preserves whitespace and line breaks, useful for showing SQL/code exactly as formatted. -->
       <pre class="bg-ink text-paper rounded p-4 text-sm font-mono overflow-x-auto"><code id="q5-sql">SELECT d.district_name, SUM(e.students) AS total_students
 FROM enrolment e
 JOIN district d ON e.district_cd = d.district_cd
@@ -192,19 +235,24 @@ GROUP BY d.district_name
 ORDER BY total_students DESC
 LIMIT 5;</code></pre>
       <div class="flex gap-2 mt-3">
+        <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
         <button type="button" data-target="q5-out" aria-expanded="false" class="bg-brand text-white text-sm px-4 py-1.5 rounded hover:bg-ink">Show output</button>
+        <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
         <button type="button" data-copy="q5-sql" class="border border-line text-sm px-4 py-1.5 rounded hover:bg-brand-soft">Copy SQL</button>
       </div>
     </div>
     <div id="q5-out" hidden class="overflow-x-auto self-start"><table class="data-table"><thead><tr><th scope="col">district_name</th><th scope="col" class="num">total_students</th></tr></thead><tbody><tr><td>Pune</td><td class="num">2,035,807</td></tr><tr><td>Thane</td><td class="num">1,670,341</td></tr><tr><td>Nashik</td><td class="num">1,307,022</td></tr><tr><td>Mumbai Ii</td><td class="num">1,241,732</td></tr><tr><td>Aurangabad (Maharashtra)</td><td class="num">960,403</td></tr></tbody></table></div>
   </div>
 </article>
+<!-- Query card: the query title explains the question, the SQL block shows the command, and the output table shows its result. -->
+<!-- ARTICLE: one independent item (such as a SQL query example) with its own heading and supporting content. -->
 <article class="py-8 border-t border-line" aria-labelledby="q6-title">
   <p class="font-mono text-sm text-muted">Query 6</p>
   <h3 id="q6-title" class="font-serif text-xl font-semibold">Girls&rsquo; share by school stage</h3>
   <p class="text-muted mt-1 mb-4">What share of each stage&rsquo;s students are girls? Uses CASE to split boys and girls.</p>
   <div class="grid lg:grid-cols-2 gap-6">
     <div>
+      <!-- PRE: preserves whitespace and line breaks, useful for showing SQL/code exactly as formatted. -->
       <pre class="bg-ink text-paper rounded p-4 text-sm font-mono overflow-x-auto"><code id="q6-sql">SELECT c.school_stage,
        SUM(CASE WHEN e.gender = 'Girls' THEN e.students END) AS girls,
        SUM(CASE WHEN e.gender = 'Boys'  THEN e.students END) AS boys,
@@ -214,7 +262,9 @@ JOIN class_level c ON e.class_no = c.class_no
 GROUP BY c.school_stage
 ORDER BY MIN(c.class_no);</code></pre>
       <div class="flex gap-2 mt-3">
+        <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
         <button type="button" data-target="q6-out" aria-expanded="false" class="bg-brand text-white text-sm px-4 py-1.5 rounded hover:bg-ink">Show output</button>
+        <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
         <button type="button" data-copy="q6-sql" class="border border-line text-sm px-4 py-1.5 rounded hover:bg-brand-soft">Copy SQL</button>
       </div>
     </div>
@@ -225,6 +275,8 @@ ORDER BY MIN(c.class_no);</code></pre>
 
 </main>
 
+<!-- SOURCE/PROJECT FOOTER: credits the team and links to the official dataset catalogue. -->
+<!-- FOOTER: closing information for the page/section, commonly source attribution and project credits. -->
 <footer class="border-t border-line mt-20">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-sm text-muted grid md:grid-cols-2 gap-4">
     <p>FSD I Integrated Project &middot; Prem, Piyush, Raj and Rehan.<br>Submitted to Kalicharan [K.C] Sir.</p>
@@ -235,6 +287,7 @@ ORDER BY MIN(c.class_no);</code></pre>
 </footer>
 
 <script src="js/main.js"></script>
+<!-- database.js activates the sample tabs, query output buttons, master show/hide control and copy-SQL buttons. -->
 <script src="js/database.js"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- HEAD: metadata, page title, external libraries, fonts and shared CSS are loaded here. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,11 +14,15 @@
   <script src="js/tailwind-config.js"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
+<!-- BODY: contains the visible page. Tailwind utility classes on body establish the default page background, text colour and font. -->
 <body class="bg-paper text-ink font-sans antialiased">
 <a href="#main" class="skip-link">Skip to content</a>
+<!-- SHARED HEADER: navigation to all project pages; main.js controls the compact mobile menu. -->
 <header class="border-b border-line bg-paper sticky top-0 z-20">
+  <!-- NAVIGATION: contains links to another page or a location within this page. aria-label distinguishes this navigation group from other nav elements. -->
   <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between" aria-label="Main">
     <a href="index.html" class="font-serif font-bold text-lg text-brand py-3">Enrolment Register</a>
+    <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
     <button id="menu-button" type="button" class="md:hidden border border-line rounded px-3 py-1.5 text-sm" aria-expanded="false" aria-controls="menu">Menu</button>
     <div id="menu" class="hidden md:block w-full md:w-auto">
       <ul class="flex flex-col md:flex-row md:gap-8 pb-3 md:pb-0 text-sm">
@@ -32,7 +37,10 @@
   </nav>
 </header>
 
+<!-- MANAGE PAGE: this page is the live CRUD-style interface; browser actions are sent to Flask, which reads/writes MySQL. -->
 <main id="main">
+
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
 
 <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 md:pt-16">
   <p class="text-xs uppercase tracking-widest font-semibold text-brand mb-3">Manage</p>
@@ -40,6 +48,8 @@
   <p class="text-lg text-muted mt-4 max-w-3xl">This page reads from and writes to the MySQL database through the Flask backend. Search a district, then change an enrolment count.</p>
 </section>
 
+<!-- OFFLINE MESSAGE: hidden by default. manage.js reveals it if the API cannot be reached, instead of leaving a broken empty form. -->
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
 <section id="offline-note" hidden class="max-w-6xl mx-auto px-4 sm:px-6 pt-10" aria-live="polite">
   <div class="border border-line bg-card rounded p-6 max-w-2xl">
     <h2 class="font-serif text-xl font-semibold mb-2">The backend is not running</h2>
@@ -48,9 +58,12 @@
 </section>
 
 <div id="manage-content">
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
 <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12" aria-labelledby="manage-search-heading">
   <h2 id="manage-search-heading" class="font-serif text-2xl font-semibold mb-5">Find a district</h2>
-  <form id="manage-search-form" class="flex flex-col md:flex-row gap-4 md:items-end mb-4">
+  <!-- DISTRICT SEARCH FORM: user text/state are sent as query parameters to GET /api/districts. The backend returns one page of results. -->
+<!-- FORM: groups inputs that belong to one user task. JavaScript listens for submit and reads the values instead of allowing a full page reload. -->
+<form id="manage-search-form" class="flex flex-col md:flex-row gap-4 md:items-end mb-4">
     <div class="md:w-72">
       <label for="manage-search" class="block text-sm font-semibold mb-1">District name</label>
       <input id="manage-search" type="search" placeholder="For example, Pune" class="w-full border border-line rounded px-3 py-2 bg-white">
@@ -59,25 +72,34 @@
       <label for="manage-state" class="block text-sm font-semibold mb-1">State or UT</label>
       <select id="manage-state" class="w-full border border-line rounded px-3 py-2 bg-white"><option value="">All states</option></select>
     </div>
+    <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
     <button type="submit" class="bg-brand text-white px-5 py-2 rounded font-medium hover:bg-ink">Search</button>
   </form>
   <p id="manage-count" class="text-sm text-muted mb-2" aria-live="polite"></p>
   <div class="overflow-x-auto">
-    <table class="data-table">
+    <!-- RESULTS TABLE: manage.js creates rows from the JSON response. Each row's Update button carries district_cd and district_name in data attributes. -->
+<!-- TABLE: presents related records in rows and columns. thead labels the columns, tbody holds the records, and scoped th cells identify headers. -->
+<table class="data-table">
       <caption class="sr-only">Districts from the database</caption>
       <thead><tr><th scope="col">District</th><th scope="col">State / UT</th><th scope="col" class="num">Total students</th><th scope="col">Action</th></tr></thead>
       <tbody id="manage-body"></tbody>
     </table>
   </div>
   <div class="flex items-center justify-between mt-4">
+    <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
     <button id="manage-prev" type="button" class="border border-line px-4 py-2 rounded text-sm hover:bg-brand-soft disabled:opacity-40">Previous</button>
     <span id="manage-page-text" class="text-sm text-muted"></span>
+    <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
     <button id="manage-next" type="button" class="border border-line px-4 py-2 rounded text-sm hover:bg-brand-soft disabled:opacity-40">Next</button>
   </div>
 </section>
 
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
+
 <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12">
-  <form id="update-form" hidden class="bg-card border border-brand rounded p-6 max-w-2xl" novalidate>
+  <!-- UPDATE FORM: appears after a district is selected. Class, age and gender identify one record; students is the new count to save. -->
+<!-- FORM: groups inputs that belong to one user task. JavaScript listens for submit and reads the values instead of allowing a full page reload. -->
+<form id="update-form" hidden class="bg-card border border-brand rounded p-6 max-w-2xl" novalidate>
     <h2 id="update-title" class="font-serif text-xl font-semibold mb-4"></h2>
     <div class="grid sm:grid-cols-3 gap-4">
       <div><label for="update-class" class="block text-sm font-semibold mb-1">Class</label><select id="update-class" class="w-full border border-line rounded px-3 py-2 bg-white"></select></div>
@@ -89,7 +111,9 @@
       <input id="update-students" type="number" min="0" step="1" class="w-full border border-line rounded px-3 py-2 bg-white">
     </div>
     <div class="flex gap-3 mt-5">
+      <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
       <button type="button" id="show-current" class="border border-brand text-brand px-4 py-2 rounded text-sm hover:bg-brand-soft">Show current value</button>
+      <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
       <button type="submit" class="bg-brand text-white px-5 py-2 rounded text-sm font-medium hover:bg-ink">Save to database</button>
     </div>
     <p id="update-message" class="text-sm mt-3" role="status"></p>
@@ -99,6 +123,8 @@
 
 </main>
 
+<!-- FOOTER: project attribution and dataset source. -->
+<!-- FOOTER: closing information for the page/section, commonly source attribution and project credits. -->
 <footer class="border-t border-line mt-20">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-sm text-muted grid md:grid-cols-2 gap-4">
     <p>FSD I Integrated Project &middot; Prem, Piyush, Raj and Rehan.<br>Submitted to Kalicharan [K.C] Sir.</p>
@@ -108,7 +134,9 @@
   </div>
 </footer>
 
+<!-- Shared helpers must load before manage.js because manage.js uses formatNumber(). -->
 <script src="js/main.js"></script>
+<!-- Connects search/read/update controls to Flask API endpoints using fetch(), async/await and JSON. -->
 <script src="js/manage.js"></script>
 </body>
 </html>

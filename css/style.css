@@ -1,29 +1,46 @@
 /* Small custom styles. Everything else is done with Tailwind classes in the HTML. */
 
-/* Tables used on every page */
+/*
+TABLE BASE STYLE: .data-table is a reusable class applied to project tables.
+width:100% fills the available container; border-collapse merges adjacent cell
+borders; the light background and compact font create a consistent report style.
+*/
 .data-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: #fffdf8; }
+/* Caption describes the table to users and screen readers; left alignment and bottom padding separate it from the column headings. */
 .data-table caption { text-align: left; padding: 0 0 0.5rem; font-weight: 600; }
+/* Header cells use stronger weight and a dark bottom border to distinguish column labels from data rows. white-space prevents labels wrapping awkwardly. */
 .data-table th { text-align: left; font-weight: 600; padding: 0.5rem 0.75rem; border-bottom: 2px solid #24493d; white-space: nowrap; }
+/* A row heading identifies the row (for example, a district name) while retaining the same spacing as normal cells. */
 .data-table tbody th { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #d9d3c4; }
+/* Data cells receive consistent inner spacing and a subtle horizontal divider. */
 .data-table td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #d9d3c4; }
+/* Hover feedback highlights the row currently under the pointer, helping users follow wide tables. */
 .data-table tbody tr:hover { background: #f1ede2; }
+/* Numeric columns align to the right so digits are easier to compare vertically; tabular numerals use equal digit widths. */
 .data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
 
-/* Keyboard focus is always visible */
+/* KEYBOARD ACCESSIBILITY: :focus-visible applies an outline when an element is
+focused through keyboard navigation. The outline is separate from the element's
+border, so focus remains visible even when the element already has a border. */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
   outline: 3px solid #e0a43a;
   outline-offset: 2px;
 }
 
-/* Skip link: only shows when tabbed to */
+/* SKIP LINK: positioned off-screen during normal pointer use, but moved into view
+when it receives keyboard focus. This lets keyboard users jump directly to main. */
 .skip-link { position: absolute; left: -999px; top: 0; background: #24493d; color: #fff; padding: 0.5rem 1rem; z-index: 50; }
 .skip-link:focus { left: 0; }
 
-/* Sortable column headings on the Explorer page */
+/* SORT CONTROLS: buttons inherit the table heading's font and show a pointer cursor.
+The aria-sort attribute is set by explorer.js; pseudo-elements append an up/down
+arrow without inserting extra text into the actual heading content. */
 .data-table th button { font: inherit; cursor: pointer; }
 .data-table th button:hover { text-decoration: underline; }
 .data-table th[aria-sort="ascending"] button::after { content: " \2191"; }
 .data-table th[aria-sort="descending"] button::after { content: " \2193"; }
 
-/* Lets grid columns shrink on phones so wide tables and code blocks scroll instead of stretching the page */
+/* RESPONSIVE GRID SAFETY: grid items default to a min-content width, which can
+force the whole page wider than a phone. min-width:0 lets children shrink inside
+their grid tracks so local overflow containers can scroll instead. */
 .grid > * { min-width: 0; }

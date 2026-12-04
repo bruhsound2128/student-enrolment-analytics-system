@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- HEAD: metadata, page title, external libraries, fonts and shared CSS are loaded here. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,11 +14,15 @@
   <script src="js/tailwind-config.js"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
+<!-- BODY: contains the visible page. Tailwind utility classes on body establish the default page background, text colour and font. -->
 <body class="bg-paper text-ink font-sans antialiased">
 <a href="#main" class="skip-link">Skip to content</a>
+<!-- SITE-WIDE HEADER: contains the brand link and responsive navigation. The menu button is shown on small screens; main.js opens/closes the menu. -->
 <header class="border-b border-line bg-paper sticky top-0 z-20">
+  <!-- NAVIGATION: contains links to another page or a location within this page. aria-label distinguishes this navigation group from other nav elements. -->
   <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between" aria-label="Main">
     <a href="index.html" class="font-serif font-bold text-lg text-brand py-3">Enrolment Register</a>
+    <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
     <button id="menu-button" type="button" class="md:hidden border border-line rounded px-3 py-1.5 text-sm" aria-expanded="false" aria-controls="menu">Menu</button>
     <div id="menu" class="hidden md:block w-full md:w-auto">
       <ul class="flex flex-col md:flex-row md:gap-8 pb-3 md:pb-0 text-sm">
@@ -32,8 +37,11 @@
   </nav>
 </header>
 
+<!-- MAIN CONTENT: all page-specific information belongs here. The id="main" is the destination of the keyboard skip link. -->
 <main id="main">
 
+<!-- INTRODUCTION/HERO SECTION: introduces the project and summarises the dataset/problem before the user navigates to detailed pages. -->
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
 <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 md:pt-20 pb-14">
   <div class="grid md:grid-cols-12 gap-10 md:gap-14">
     <div class="md:col-span-7">
@@ -52,6 +60,8 @@
       </div>
     </div>
 
+    <!-- ASIDE: supporting information related to the main content, such as a summary or fact panel. -->
+
     <aside class="md:col-span-5" aria-label="Dataset fact sheet">
       <div class="bg-card border border-line rounded p-6">
         <h2 class="font-serif text-lg font-semibold mb-3">Dataset fact sheet</h2>
@@ -68,6 +78,8 @@
     </aside>
   </div>
 </section>
+
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
 
 <section class="border-y border-line bg-card" aria-labelledby="glance-heading">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
@@ -93,6 +105,8 @@
     <p class="text-sm text-muted mt-3">Class 1 is the largest class (25,078,062 students) and Class 12 the smallest (12,694,854). Uttar Pradesh alone has 45,362,059.</p>
   </div>
 </section>
+
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
 
 <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14" aria-labelledby="inside-heading">
   <h2 id="inside-heading" class="font-serif text-2xl font-semibold mb-6">What is on this site</h2>
@@ -128,9 +142,12 @@
   </ol>
 </section>
 
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
+
 <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14" aria-labelledby="team-heading">
   <h2 id="team-heading" class="font-serif text-2xl font-semibold mb-6">Team members</h2>
   <div class="overflow-x-auto max-w-xl">
+    <!-- TABLE: presents related records in rows and columns. thead labels the columns, tbody holds the records, and scoped th cells identify headers. -->
     <table class="data-table">
       <thead><tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Roll number</th></tr></thead>
       <tbody>
@@ -145,6 +162,8 @@
 
 </main>
 
+<!-- FOOTER: records project/team attribution and the dataset source so the reader can identify where the figures came from. -->
+<!-- FOOTER: closing information for the page/section, commonly source attribution and project credits. -->
 <footer class="border-t border-line mt-20">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-sm text-muted grid md:grid-cols-2 gap-4">
     <p>FSD I Integrated Project &middot; Prem, Piyush, Raj and Rehan.<br>Submitted to Kalicharan [K.C] Sir.</p>
@@ -154,6 +173,7 @@
   </div>
 </footer>
 
+<!-- Load shared behaviour after the page markup so the elements exist before main.js looks them up by id. -->
 <script src="js/main.js"></script>
 </body>
 </html>

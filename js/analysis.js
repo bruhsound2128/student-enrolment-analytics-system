@@ -1,3 +1,26 @@
+/*
+===============================================================================
+FILE PURPOSE: Creates all five visualisations on the Analysis page with Chart.js.
+
+HOW A CHART IS CREATED:
+1. HTML provides a <canvas> element with a unique id for each chart.
+2. document.getElementById(...) finds that canvas.
+3. new Chart(canvas, configuration) asks Chart.js to draw into that canvas.
+4. The configuration specifies chart type, labels, datasets and display options.
+5. enrolmentData (loaded from data.js) supplies the underlying counts.
+6. Counts are divided by one million for readable chart axes; tooltips append
+   the word million so the displayed unit is clear.
+
+CHART DATA STRUCTURE:
+- labels: category names shown along the category axis.
+- datasets: one or more series of values, each with a label and styling.
+- options: controls axes, legend, tooltip, orientation and aspect ratio.
+- map(): transforms each source object into the value/label needed by the chart.
+- slice(0, 10): selects the first ten state objects (already sorted in data.js).
+- setDatasetVisibility(): turns one class-chart series on or off.
+- update(): redraws a chart after its visibility changes.
+===============================================================================
+*/
 // Analysis page: draws the charts from enrolmentData (see data.js) using Chart.js.
 
 const BOYS = '#2f5f8a';
@@ -7,9 +30,12 @@ Chart.defaults.font.family = '"IBM Plex Sans", system-ui, sans-serif';
 Chart.defaults.color = '#5d675f';
 Chart.defaults.borderColor = '#e4dfd2';
 
+// Convert raw student counts into millions so chart axes remain readable. The source data is not modified.
 const toMillions = (n) => n / 1000000;
 
 // Tooltip shows the real number, not the rounded millions
+// Chart.js passes the hovered chart point as context. dataset.label identifies the series,
+// while context.parsed.y is that point's plotted value. toFixed(2) displays two decimal places.
 function tooltipInMillions(context) {
   return context.dataset.label + ': ' + context.parsed.y.toFixed(2) + ' million';
 }
@@ -35,6 +61,7 @@ new Chart(document.getElementById('chart-gender'), {
 });
 
 // ---------- Chart 2: class-wise (with Both / Boys / Girls buttons) ----------
+// Keep a reference to this chart because the buttons below need to change its dataset visibility.
 const classChart = new Chart(document.getElementById('chart-class'), {
   type: 'bar',
   data: {
@@ -51,10 +78,13 @@ const classChart = new Chart(document.getElementById('chart-class'), {
   },
 });
 
+// Each filter button declares data-show='both', 'boys' or 'girls'. Register the same behaviour for all.
 document.querySelectorAll('[data-show]').forEach(function (button) {
   button.addEventListener('click', function () {
     const choice = button.dataset.show; // "both", "boys" or "girls"
+        // Dataset index 0 is Boys. Hide it only when the user selected Girls-only.
     classChart.setDatasetVisibility(0, choice !== 'girls');
+        // Dataset index 1 is Girls. Hide it only when the user selected Boys-only.
     classChart.setDatasetVisibility(1, choice !== 'boys');
     classChart.update();
 
@@ -91,6 +121,7 @@ new Chart(document.getElementById('chart-age'), {
 });
 
 // ---------- Chart 4: top 10 states ----------
+// The states array is pre-sorted by total enrolment in data.js; select its first ten entries.
 const topStates = enrolmentData.states.slice(0, 10); // already sorted high to low
 new Chart(document.getElementById('chart-states'), {
   type: 'bar',
@@ -121,6 +152,7 @@ new Chart(document.getElementById('chart-share'), {
     labels: enrolmentData.classes.map((c) => c.class),
     datasets: [{
       label: "Girls' share",
+            // For each class, divide girls by boys + girls and multiply by 100 to get a percentage.
       data: enrolmentData.classes.map((c) => (c.girls / (c.boys + c.girls)) * 100),
       borderColor: GIRLS,
       backgroundColor: GIRLS,

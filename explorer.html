@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- HEAD: metadata, page title, external libraries, fonts and shared CSS are loaded here. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,11 +14,15 @@
   <script src="js/tailwind-config.js"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
+<!-- BODY: contains the visible page. Tailwind utility classes on body establish the default page background, text colour and font. -->
 <body class="bg-paper text-ink font-sans antialiased">
 <a href="#main" class="skip-link">Skip to content</a>
+<!-- SHARED NAVIGATION: same site header as the other pages; main.js handles the mobile menu. -->
 <header class="border-b border-line bg-paper sticky top-0 z-20">
+  <!-- NAVIGATION: contains links to another page or a location within this page. aria-label distinguishes this navigation group from other nav elements. -->
   <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between" aria-label="Main">
     <a href="index.html" class="font-serif font-bold text-lg text-brand py-3">Enrolment Register</a>
+    <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
     <button id="menu-button" type="button" class="md:hidden border border-line rounded px-3 py-1.5 text-sm" aria-expanded="false" aria-controls="menu">Menu</button>
     <div id="menu" class="hidden md:block w-full md:w-auto">
       <ul class="flex flex-col md:flex-row md:gap-8 pb-3 md:pb-0 text-sm">
@@ -32,7 +37,10 @@
   </nav>
 </header>
 
+<!-- EXPLORER CONTENT: combines a state/class summary lookup with a searchable, sortable and paginated district table. -->
 <main id="main">
+
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
 
 <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 md:pt-16">
   <p class="text-xs uppercase tracking-widest font-semibold text-brand mb-3">Explorer</p>
@@ -40,10 +48,14 @@
   <p class="text-lg text-muted mt-4 max-w-3xl">Choose a state and a class to see how many boys and girls are enrolled, then browse every district. All numbers are recorded counts for 2019&ndash;20.</p>
 </section>
 
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
+
 <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12" aria-labelledby="lookup-heading">
   <h2 id="lookup-heading" class="font-serif text-2xl font-semibold mb-5">Quick lookup</h2>
   <div class="grid lg:grid-cols-2 gap-8">
-    <form id="lookup-form" class="bg-card border border-line rounded p-6 space-y-5" novalidate>
+    <!-- LOOKUP FORM: dropdown values are populated by explorer.js from enrolmentData. Submit is handled in JavaScript without reloading the page. -->
+<!-- FORM: groups inputs that belong to one user task. JavaScript listens for submit and reads the values instead of allowing a full page reload. -->
+<form id="lookup-form" class="bg-card border border-line rounded p-6 space-y-5" novalidate>
       <div>
         <label for="lookup-state" class="block text-sm font-semibold mb-1">State or UT</label>
         <select id="lookup-state" class="w-full border border-line rounded px-3 py-2 bg-white" aria-describedby="state-error">
@@ -57,6 +69,7 @@
           <option value="all">All classes (1 to 12)</option>
         </select>
       </div>
+      <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
       <button type="submit" class="bg-brand text-white px-5 py-2.5 rounded font-medium hover:bg-ink">Show enrolment</button>
     </form>
 
@@ -71,6 +84,8 @@
     </div>
   </div>
 </section>
+
+<!-- SECTION: a self-contained content group. Its id allows in-page navigation; aria-labelledby connects it to its heading for assistive technology. -->
 
 <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14" aria-labelledby="districts-heading">
   <h2 id="districts-heading" class="font-serif text-2xl font-semibold mb-5">District directory</h2>
@@ -87,7 +102,9 @@
       </select>
     </div>
     <div class="flex gap-2 md:ml-auto">
+      <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
       <button id="reset-button" type="button" class="border border-line px-4 py-2 rounded text-sm hover:bg-brand-soft">Reset</button>
+      <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
       <button id="download-button" type="button" class="border border-brand text-brand px-4 py-2 rounded text-sm hover:bg-brand-soft">Download CSV</button>
     </div>
   </div>
@@ -95,7 +112,9 @@
   <p id="count-text" class="text-sm text-muted mb-2" aria-live="polite"></p>
 
   <div class="overflow-x-auto">
-    <table class="data-table">
+    <!-- DISTRICT RESULTS TABLE: JavaScript inserts the current page of filtered rows into the tbody identified by district-body. -->
+<!-- TABLE: presents related records in rows and columns. thead labels the columns, tbody holds the records, and scoped th cells identify headers. -->
+<table class="data-table">
       <caption class="sr-only">Enrolment by district. Use the column headings to sort.</caption>
       <thead>
         <tr>
@@ -112,8 +131,10 @@
   </div>
 
   <div class="flex items-center justify-between mt-4">
+    <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
     <button id="prev-page" type="button" class="border border-line px-4 py-2 rounded text-sm hover:bg-brand-soft disabled:opacity-40 disabled:hover:bg-transparent">Previous</button>
     <span id="page-text" class="text-sm text-muted"></span>
+    <!-- BUTTON: an interactive control. type="button" prevents accidental form submission; JavaScript attaches the behaviour using its id or data-* attribute. -->
     <button id="next-page" type="button" class="border border-line px-4 py-2 rounded text-sm hover:bg-brand-soft disabled:opacity-40 disabled:hover:bg-transparent">Next</button>
   </div>
   <p class="text-sm text-muted mt-6">District totals add up all ages and Classes 1&ndash;12. Names are shown as in the dataset, so a few carry a suffix such as &ldquo;Ii&rdquo; or a state in brackets.</p>
@@ -121,6 +142,8 @@
 
 </main>
 
+<!-- FOOTER: identifies the project team and source of the 2019-20 data. -->
+<!-- FOOTER: closing information for the page/section, commonly source attribution and project credits. -->
 <footer class="border-t border-line mt-20">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-sm text-muted grid md:grid-cols-2 gap-4">
     <p>FSD I Integrated Project &middot; Prem, Piyush, Raj and Rehan.<br>Submitted to Kalicharan [K.C] Sir.</p>
@@ -130,8 +153,11 @@
   </div>
 </footer>
 
+<!-- Shared number formatting/mobile menu helpers. -->
 <script src="js/main.js"></script>
+<!-- The data file must load before explorer.js because the Explorer reads enrolmentData immediately. -->
 <script src="js/data.js"></script>
+<!-- Implements dropdown population, lookup calculations, table filtering/sorting, pagination and CSV download. -->
 <script src="js/explorer.js"></script>
 </body>
 </html>
